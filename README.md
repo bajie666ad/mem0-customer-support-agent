@@ -1,6 +1,20 @@
-# AI 客服智能体 —— 支持语义搜索的多渠道客服系统
+# AI 客服智能体 —— 支持双层记忆与语义检索的智能客服系统
 
 > English version: [README.en.md](README.en.md) · 本地启停说明见 [RUNNING.md](RUNNING.md)
+
+基于 **FastAPI**、**OpenAI Agents SDK**、**PostgreSQL + pgvector**、**Redis** 和 **Next.js** 构建的智能客服系统。除了基于企业知识库的语义检索问答、工单流转与自动转人工外，还自研了**短期原文 + 长期 Mem0 向量画像**双层记忆引擎，并配备独立的内部客服工作台（`/admin`）支持客户画像查看与人工纠偏。
+
+<div align="center">
+
+[![Python 3.12+](https://img.shields.io/badge/python-3.12+-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/downloads/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688.svg?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![Next.js 16](https://img.shields.io/badge/Next.js-16-000000.svg?logo=next.js&logoColor=white)](https://nextjs.org/)
+[![OpenAI Agents SDK](https://img.shields.io/badge/OpenAI_Agents_SDK-0.0.16+-412991.svg?logo=openai&logoColor=white)](https://github.com/openai/openai-agents-python)
+[![PostgreSQL + pgvector](https://img.shields.io/badge/PostgreSQL-pgvector-4169E1.svg?logo=postgresql&logoColor=white)](https://github.com/pgvector/pgvector)
+[![Redis](https://img.shields.io/badge/Redis-caching-DC382D.svg?logo=redis&logoColor=white)](https://redis.io/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+</div>
 
 ## ✨ 核心特性与架构升级
 
@@ -16,38 +30,6 @@
 |---|---|
 | ![客户对话端](docs/demo-chat.png) | ![内部客服工作台](docs/demo-admin.jpg) |
 
-> 一个开源的 **AI 客服智能体**，可在 **Web**、**Gmail** 和 **WhatsApp** 三个渠道上自动回答客户问题。它能理解问题，按*语义*（而不仅仅是关键词）检索企业知识库，针对不同渠道用合适的语气撰写有用的回复，并在必要时将对话转交给人工。技术栈为 **OpenAI Agents SDK**、**FastAPI**、**PostgreSQL + pgvector**、**Redis** 和 **Next.js**。
-
-> **本 README 同时也是一份面试指南。** 它用平实的语言写成，读一遍就能自信地讲清整个项目——它做什么、为什么这样设计、每个部分如何运作、做了哪些权衡、遇到了哪些难题，以及下一步计划。准备面试时，可直接跳到 [面试讲解口述稿](#面试讲解口述稿) 和 [常见面试问题与参考回答](#常见面试问题与参考回答) 两节。
-
-如果这个项目对你有帮助，欢迎点个 **star**——这能让更多人发现它。
-
-📖 **完整案例分析：** [alijawwad.com/projects/ai-support →](https://www.alijawwad.com/projects/ai-support)
-
-<div align="center">
-
-[![Python 3.12+](https://img.shields.io/badge/python-3.12+-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/downloads/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688.svg?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
-[![Next.js 16](https://img.shields.io/badge/Next.js-16-000000.svg?logo=next.js&logoColor=white)](https://nextjs.org/)
-[![OpenAI Agents SDK](https://img.shields.io/badge/OpenAI_Agents_SDK-0.0.16+-412991.svg?logo=openai&logoColor=white)](https://github.com/openai/openai-agents-python)
-[![PostgreSQL + pgvector](https://img.shields.io/badge/PostgreSQL-pgvector-4169E1.svg?logo=postgresql&logoColor=white)](https://github.com/pgvector/pgvector)
-[![Redis](https://img.shields.io/badge/Redis-caching-DC382D.svg?logo=redis&logoColor=white)](https://redis.io/)
-[![CI](https://github.com/jawwad-ali/ai-customer-support-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/jawwad-ali/ai-customer-support-agent/actions/workflows/ci.yml)
-[![Tests](https://img.shields.io/badge/tests-258%20passing-brightgreen.svg)](#测试)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-
-</div>
-
-<p align="center">
-  <img src="support-center-screenshot.png" alt="AI 客服聊天界面 —— 基于 Next.js 的 Web 表单，支持实时状态、对话串联和无障碍访问" width="700">
-</p>
-
----
-
-## 30秒项目简介
-
-> *"这是一个 7×24 小时在线的 AI 客服智能体，用来替代一线客服人员的重复性工作。客户可以通过网站、邮件或 WhatsApp 发来消息。AI 会识别客户身份、创建工单、按语义检索公司的帮助文章，并且只依据这些文章中的事实来撰写回复——所以它不会胡编乱造。如果它帮不上忙、客户情绪激动，或者问题涉及退款或法律事务，它就会升级给人工处理。所有数据都存储在 PostgreSQL 中，PostgreSQL 本身就充当 CRM，因此有完整的历史记录。后端使用 FastAPI，AI 部分基于 OpenAI Agents SDK，语义搜索跑在 pgvector 上，Redis 负责缓存和后台任务，Web 表单使用 Next.js。项目有 258 个自动化测试，并提供 Docker 和 Kubernetes 部署支持。"*
-
 ---
 
 ## 目录
@@ -62,7 +44,6 @@
 - [数据库与数据模型](#数据库与数据模型)
 - [关键技术决策与权衡](#关键技术决策与权衡)
 - [遇到的挑战与解决方案](#遇到的挑战与解决方案)
-- [未来改进](#未来改进)
 - [项目结构](#项目结构)
 - [快速开始](#快速开始)
 - [测试](#测试)
@@ -78,19 +59,17 @@
 
 这是一个全栈的 **AI 客服智能体**。可以把它想象成一名全天候处理一线客服工作的 AI 员工。
 
-当客户通过 **网站表单**、**Gmail** 或 **WhatsApp** 发来消息时，智能体会依次完成以下工作：
+当客户通过 **Web 对话表单** 发来消息时，智能体会依次完成以下工作：
 
-1. **识别客户**——通过邮箱或手机号查找客户记录，找不到则新建一条。
+1. **识别客户与召回记忆**——通过邮箱查找或创建客户记录，并调用 `search_customer_memory` 检索历史画像（偏好、环境、过往投诉/风险标记），同时自动带入最近 6 条短期对话上下文。
 2. **创建客服工单**——每段对话都会被跟踪、分类并设定优先级。
 3. **判断情绪（情感分析）**——给消息打一个 0.0（非常不满）到 1.0（非常满意）之间的分数。
 4. **按语义检索知识库**——通过语义搜索找到最相关的帮助文章，即使客户的措辞与文章完全不同也能命中。
-5. **撰写有用的回复**——**只**使用这些文章中的事实，并根据渠道采用合适的语气（邮件正式，WhatsApp 随意）。
+5. **撰写有用的回复**——**只**使用这些文章中的事实，并结合客户记忆给出个性化回复；命中 `risk` / `history` 记忆时主动致歉安抚。
 6. **在必要时升级给人工**——适用于退款、法律事务、客户情绪激动或无法回答的问题。
-7. **记录一切**——保存对话、更新工单，并记录响应时间、处理结果等指标。
+7. **记录与静默沉淀**——保存对话与工单指标，并在响应返回后由后台任务静默提取长期记忆（`ADD`/`UPDATE`/`DELETE`）写入 `customer_memories`。
 
-Web 渠道实现了**完整的往返闭环**——客户在浏览器中输入问题，并在同一页面看到 AI 的回复。Gmail 和 WhatsApp 消息通过 **webhook** 接入，同样由该智能体完整处理；把*外发*回复接入真实的 Gmail 和 Twilio API 是已记录在案的主要下一步工作（参见 [未来改进](#未来改进)）。
-
-> **一句话总结：** 客户提问 → AI 在帮助文档中找到答案 → 安全、礼貌地回复，或升级给人工 → 一切都记录在数据库中。
+> **一句话总结：** 客户提问 → 召回长期画像与短期上下文 → AI 检索知识库并安全回复或转人工 → 后台静默沉淀长期记忆 → 人工可在 `/admin` 查看与纠偏。
 
 ---
 
@@ -387,21 +366,6 @@ AI 回复可能需要好几秒。与其一直占着连接：
 
 ---
 
-## 未来改进
-
-一份清晰的路线图能表明你理解"大规模生产环境"的真正含义。扩展方案记录在 [`docs/scaling-notes.md`](docs/scaling-notes.md) 中。
-
-- **Gmail 与 WhatsApp 的真实外发投递**——入站消息已经由智能体处理；下一步是通过 Gmail API 和 Twilio 把回复发送出去（目前只有 Web 渠道实现了完整的往返闭环）。
-- **用 Kafka 承载高写入负载**——将智能体处理迁移到持久化消息队列上，使任务在重启后不丢失，并让系统能应对突发的大流量（相关环境变量占位已经就绪）。
-- **只读副本 + PgBouncer**——用于向大量用户提供其*各自*的数据（历史记录、工单列表），这类场景缓存帮不上忙。PgBouncer 负责连接池化，避免耗尽 PostgreSQL 的连接上限。
-- **HNSW 向量索引**——随着知识库增长，用 HNSW 替换 IVFFlat，在大规模下实现更快、更准确的搜索。
-- **流式回复**——将答案逐 token 流式推送到 Web 界面，而不是轮询最终结果。
-- **每日情感报告**——自动汇总客户情绪和常见问题。
-- **认证、限流与多租户**——让多家公司能够安全地共用一套部署。
-- **反馈闭环**——从已解决的工单中学习，以改进未来的回答。
-
----
-
 ## 项目结构
 
 ```
@@ -529,21 +493,35 @@ pytest tests/ --cov=agent --cov=api
 - **后端：** 用 `fakeredis` 模拟 Redis，用 `AsyncMock` 模拟数据库连接池和 OpenAI 客户端——不需要任何真实服务或 API 密钥。
 - **前端：** 模拟 `fetch`，并使用 `vitest-axe` 自动检查无障碍访问。
 
+### 记忆系统端到端与性能实测（`tests/test_memory_e2e.py`）
+
+在本地 Docker 环境（PostgreSQL 16 + pgvector HNSW + Redis + `DeepSeek-V4.1-Flash` + `Qwen3-Embedding`）上执行 5 项端到端测试与 10 次性能压测，结果如下：
+
+| 测试项 | 实测结果 |
+|---|---|
+| **1. 寒暄门控测试** | 连续发送 `"你好"`、`"在吗"`、`"谢谢哈"`，`customer_memories` 新增 **0 条**（噪音完全过滤） |
+| **2. 冲突去重更新（`ADD` → `UPDATE`）** | 第 1 轮写入 Windows + 顺丰 2 条记忆；第 2 轮告知换 MacBook 后，`environment` 记忆收敛为单一记录，无矛盾冗余 |
+| **3. 跨工单风险置顶** | 投诉转人工生成 `risk` 记忆后，新工单提问无关的会员价格，仍置顶召回 `risk` 记忆并在开头主动致歉安抚 |
+| **4. 内部工作台纠偏闭环** | 调用 `DELETE /api/memories/{id}` 删除指定记忆后，剩余条数准确减 1，后续对话不再提及 |
+| **5. 性能与延迟基线（连续 10 次）** | `search_memories` 向量检索平均 **`47.1ms`**（min `41.8ms` / max `59.6ms`）；端到端 `/api/chat?sync=true` 平均 **`24.21s`**；10 轮新增消息恰好 **`20` 条**（无重复落库） |
+
 ---
 
 ## API 接口
 
 | 方法 | 接口 | 说明 |
 |--------|----------|-------------|
-| `POST` | `/api/chat` | 提交一条客服消息（默认异步返回 `202`，加上 `?sync=true` 则返回 `200`） |
-| `GET`  | `/api/jobs/{job_id}` | 轮询异步任务的结果 |
-| `POST` | `/api/webhooks/gmail` | 接收 Gmail 入站消息 |
-| `POST` | `/api/webhooks/whatsapp` | 接收 WhatsApp 入站消息 |
-| `GET`  | `/api/tickets/{id}` | 获取工单详情 |
-| `GET`  | `/api/customers/{id}/history` | 获取客户的完整历史记录 |
+| `POST` | `/api/chat` | 提交客服消息（默认异步返回 `202 + job_id`，加上 `?sync=true` 同步返回 `200`） |
+| `GET`  | `/api/jobs/{job_id}` | 轮询异步任务处理状态与结果 |
+| `GET`  | `/api/memories?email=...` | 按客户邮箱查询 AI 沉淀的长期记忆列表 |
+| `DELETE` | `/api/memories/{memory_id}` | 删除单条长期记忆（用于 `/admin` 人工纠偏） |
+| `GET`  | `/api/admin/customers` | 获取客户列表及记忆数、工单数、最新工单状态摘要 |
+| `GET`  | `/api/admin/customers/{customer_id}` | 获取单个客户的完整记忆画像、历史工单与最近对话记录 |
+| `GET`  | `/api/tickets/{ticket_id}` | 获取工单详情 |
+| `GET`  | `/api/customers/{customer_id}/history` | 获取客户的跨渠道历史记录 |
 | `GET`  | `/health` | 基础健康检查 |
-| `GET`  | `/health/live` | 存活探针（进程是否存活？） |
-| `GET`  | `/health/ready` | 就绪探针（数据库和 Redis 是否已连接？） |
+| `GET`  | `/health/live` | 存活探针（Liveness） |
+| `GET`  | `/health/ready` | 就绪探针（校验 PostgreSQL 与 Redis 连通性） |
 
 ---
 
