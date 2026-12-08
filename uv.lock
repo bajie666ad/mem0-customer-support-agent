@@ -311,7 +311,7 @@ wheels = [
 ]
 
 [[package]]
-name = "crm-digital-fte"
+name = "ai-customer-support-agent"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [

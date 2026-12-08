@@ -20,7 +20,7 @@ _VALID_TRANSITIONS: dict[str, set[str]] = {
 }
 
 
-@function_tool
+@function_tool(strict_mode=False)
 async def create_ticket(
     ctx: RunContextWrapper[AgentContext],
     customer_id: str,
@@ -85,7 +85,7 @@ async def create_ticket(
         return json.dumps({"error": "ticket creation failed — please try again"})
 
 
-@function_tool
+@function_tool(strict_mode=False)
 async def update_ticket(
     ctx: RunContextWrapper[AgentContext],
     ticket_id: str,
@@ -148,7 +148,7 @@ async def update_ticket(
         return json.dumps({"error": "ticket update failed — please try again"})
 
 
-@function_tool
+@function_tool(strict_mode=False)
 async def get_ticket(
     ctx: RunContextWrapper[AgentContext],
     ticket_id: str,

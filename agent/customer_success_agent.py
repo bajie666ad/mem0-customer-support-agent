@@ -42,5 +42,6 @@ async def run_agent(
         starting_agent=customer_success_agent,
         input=message,
         context=context,
+        max_turns=20,
     )
     return result.final_output

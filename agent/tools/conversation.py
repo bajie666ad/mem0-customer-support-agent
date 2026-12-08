@@ -19,7 +19,7 @@ def _clamp_sentiment(value: float | None) -> float | None:
     return max(0.0, min(1.0, value))
 
 
-@function_tool
+@function_tool(strict_mode=False)
 async def save_message(
     ctx: RunContextWrapper[AgentContext],
     conversation_id: str,
@@ -66,7 +66,7 @@ async def save_message(
         return json.dumps({"error": "message save failed — please try again"})
 
 
-@function_tool
+@function_tool(strict_mode=False)
 async def get_conversation_messages(
     ctx: RunContextWrapper[AgentContext],
     conversation_id: str,

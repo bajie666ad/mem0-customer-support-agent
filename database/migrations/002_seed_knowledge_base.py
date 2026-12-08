@@ -262,11 +262,11 @@ ARTICLES: list[dict[str, str]] = [
 async def _generate_embeddings(
     client: AsyncOpenAI,
     texts: list[str],
-    model: str = "text-embedding-3-small",
 ) -> list[list[float]]:
-    """Generate embeddings for a batch of texts."""
-    response = await client.embeddings.create(input=texts, model=model)
-    return [item.embedding for item in response.data]
+    """Generate embeddings for a batch of texts (model set via EMBEDDING_MODEL)."""
+    from agent.embeddings import create_embeddings
+
+    return await create_embeddings(client, texts)
 
 
 async def seed(dsn: str | None = None) -> int:

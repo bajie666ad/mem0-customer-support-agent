@@ -58,3 +58,59 @@ export interface ValidationErrors {
   email?: string;
   message?: string;
 }
+
+// Long-term customer memory record (GET /api/memories)
+export interface CustomerMemory {
+  id: string;
+  memory: string;
+  category: "preference" | "environment" | "history" | "risk" | "general";
+  source_channel: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface CustomerMemoriesResponse {
+  customer_id: string | null;
+  memories: CustomerMemory[];
+}
+
+export interface AdminCustomerSummary {
+  id: string;
+  name: string | null;
+  identifiers: string[];
+  memory_count: number;
+  ticket_count: number;
+  latest_status: string | null;
+  last_active_at: string | null;
+}
+
+export interface AdminCustomerDetail {
+  customer: {
+    id: string;
+    name: string | null;
+    created_at: string;
+  };
+  identifiers: {
+    identifier_type: string;
+    identifier_value: string;
+    channel: string;
+  }[];
+  memories: CustomerMemory[];
+  tickets: {
+    id: string;
+    status: string;
+    category: string;
+    channel: string;
+    priority: string;
+    escalation_reason: string | null;
+    created_at: string;
+  }[];
+  messages: {
+    id: string;
+    direction: "inbound" | "outbound";
+    channel: string;
+    content: string;
+    sentiment: number | null;
+    created_at: string;
+  }[];
+}

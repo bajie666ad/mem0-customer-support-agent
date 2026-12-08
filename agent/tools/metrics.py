@@ -12,7 +12,7 @@ from agent.context import AgentContext
 logger = logging.getLogger(__name__)
 
 
-@function_tool
+@function_tool(strict_mode=False)
 async def log_metric(
     ctx: RunContextWrapper[AgentContext],
     channel: str,

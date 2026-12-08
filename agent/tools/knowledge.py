@@ -9,14 +9,14 @@ from agents import RunContextWrapper, function_tool
 
 from agent.cache import TTL_KB_SEARCH, get_cached, make_kb_cache_key, set_cached
 from agent.context import AgentContext
+from agent.embeddings import create_embeddings
 
 logger = logging.getLogger(__name__)
 
 _SIMILARITY_THRESHOLD = 0.25
-_EMBEDDING_MODEL = "text-embedding-3-small"
 
 
-@function_tool
+@function_tool(strict_mode=False)
 async def search_knowledge_base(
     ctx: RunContextWrapper[AgentContext],
     query: str,
@@ -47,8 +47,7 @@ async def search_knowledge_base(
 
     # 1. Generate embedding for the query
     try:
-        resp = await openai.embeddings.create(input=query, model=_EMBEDDING_MODEL)
-        query_embedding = resp.data[0].embedding
+        query_embedding = (await create_embeddings(openai, query))[0]
     except Exception:
         logger.exception("Failed to generate query embedding")
         return json.dumps({"error": "knowledge base search unavailable"})

@@ -19,7 +19,7 @@ from agent.context import AgentContext
 logger = logging.getLogger(__name__)
 
 
-@function_tool
+@function_tool(strict_mode=False)
 async def find_or_create_customer(
     ctx: RunContextWrapper[AgentContext],
     identifier_type: str,
@@ -133,7 +133,7 @@ async def find_or_create_customer(
         return json.dumps({"error": "customer lookup failed — please try again"})
 
 
-@function_tool
+@function_tool(strict_mode=False)
 async def get_customer_history(
     ctx: RunContextWrapper[AgentContext],
     customer_id: str,

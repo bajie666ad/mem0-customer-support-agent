@@ -14,10 +14,22 @@ from pydantic import BaseModel
 
 from agents import RunContextWrapper
 
+# Agent objects read model/provider settings when their modules are imported.
+# Load .env before importing those modules so local runs honor the configuration.
+load_dotenv()
+
 from agent import get_correlation_id, set_correlation_id
 from agent.cache import get_job, set_job
 from agent.context import build_context
 from agent.customer_success_agent import run_agent
+from agent.memory import (
+    delete_memory_by_id,
+    extract_and_store_memory_by_identifier,
+    format_recent_context,
+    get_admin_customer_detail,
+    list_admin_customers,
+    list_memories_by_identifier,
+)
 from agent.tools.customer import get_customer_history
 from agent.tools.ticket import get_ticket
 
@@ -111,14 +123,36 @@ async def global_exception_handler(request: Request, exc: Exception):
 # ---------------------------------------------------------------------------
 
 
-async def _process_chat(job_id: str, message: str, ctx) -> None:
+async def _build_agent_input(ctx, identifier: str, channel: str, body: str) -> str:
+    """Prepend recent conversation history (if any) to the inbound message."""
+    recent = await format_recent_context(ctx.db_pool, identifier, limit=6)
+    base = f"[Customer: {identifier}, Channel: {channel}] {body}"
+    return f"{recent}\n\n{base}" if recent else base
+
+
+async def _process_chat(
+    job_id: str,
+    identifier: str,
+    channel: str,
+    raw_message: str,
+    ctx,
+) -> None:
     """Run the agent in the background and store the result as a job."""
     set_correlation_id(job_id)
     logger.info("Job %s started — background processing", job_id)
     try:
-        response = await run_agent(ctx, message)
+        formatted_message = await _build_agent_input(ctx, identifier, channel, raw_message)
+        response = await run_agent(ctx, formatted_message)
         await set_job(ctx.redis_client, job_id, {"status": "completed", "response": response})
         logger.info("Job %s completed — response stored", job_id)
+        await extract_and_store_memory_by_identifier(
+            ctx.db_pool,
+            ctx.openai_client,
+            identifier,
+            raw_message,
+            response,
+            channel=channel,
+        )
     except Exception as exc:
         logger.exception("Job %s failed — %s", job_id, exc)
         await set_job(ctx.redis_client, job_id, {
@@ -133,10 +167,18 @@ async def _process_webhook(job_id: str, channel: str, from_address: str, body: s
     set_correlation_id(job_id)
     logger.info("Job %s started — %s webhook processing", job_id, channel)
     try:
-        message = f"[Customer: {from_address}, Channel: {channel}] {body}"
+        message = await _build_agent_input(ctx, from_address, channel, body)
         response = await run_agent(ctx, message)
         await set_job(ctx.redis_client, job_id, {"status": "completed", "response": response})
         logger.info("Job %s completed — %s response stored", job_id, channel)
+        await extract_and_store_memory_by_identifier(
+            ctx.db_pool,
+            ctx.openai_client,
+            from_address,
+            body,
+            response,
+            channel=channel,
+        )
     except Exception as exc:
         logger.exception("Job %s failed — %s — %s", job_id, channel, exc)
         await set_job(ctx.redis_client, job_id, {
@@ -213,18 +255,27 @@ async def chat(
     logger.info("Chat request — email=%s channel=%s", req.email, req.channel)
 
     ctx = request.app.state.agent_ctx
-    message = f"[Customer: {req.email}, Channel: {req.channel}] {req.message}"
 
     # Sync mode: explicit ?sync=true OR graceful fallback when Redis is unavailable
     if sync or ctx.redis_client is None:
         if ctx.redis_client is None and not sync:
             logger.warning("Redis unavailable — falling back to sync mode")
+        message = await _build_agent_input(ctx, req.email, req.channel, req.message)
         response = await run_agent(ctx, message)
+        background_tasks.add_task(
+            extract_and_store_memory_by_identifier,
+            ctx.db_pool,
+            ctx.openai_client,
+            req.email,
+            req.message,
+            response,
+            channel=req.channel,
+        )
         return ChatResponse(response=response, correlation_id=cid)
 
     # Async mode (default)
     await set_job(ctx.redis_client, cid, {"status": "processing"})
-    background_tasks.add_task(_process_chat, cid, message, ctx)
+    background_tasks.add_task(_process_chat, cid, req.email, req.channel, req.message, ctx)
     return JSONResponse(status_code=202, content=JobAccepted(job_id=cid).model_dump())
 
 
@@ -273,6 +324,44 @@ async def customer_history(customer_id: str, request: Request):
     return data
 
 
+@app.get("/api/memories")
+async def get_memories(email: str = Query(..., min_length=1), request: Request = None):
+    """List long-term memories stored for a customer email/identifier."""
+    set_correlation_id()
+    ctx = request.app.state.agent_ctx
+    return await list_memories_by_identifier(ctx.db_pool, email.strip())
+
+
+@app.delete("/api/memories/{memory_id}")
+async def remove_memory(memory_id: str, request: Request):
+    """Delete a single long-term customer memory (human correction)."""
+    set_correlation_id()
+    ctx = request.app.state.agent_ctx
+    deleted = await delete_memory_by_id(ctx.db_pool, memory_id)
+    if not deleted:
+        return JSONResponse(status_code=404, content={"error": "memory not found"})
+    return {"deleted": True, "id": memory_id}
+
+
+@app.get("/api/admin/customers")
+async def admin_list_customers(request: Request):
+    """List customers with memory and ticket summaries for the admin workbench."""
+    set_correlation_id()
+    ctx = request.app.state.agent_ctx
+    return {"customers": await list_admin_customers(ctx.db_pool)}
+
+
+@app.get("/api/admin/customers/{customer_id}")
+async def admin_customer_detail(customer_id: str, request: Request):
+    """Get full memories, tickets, and recent messages for a customer."""
+    set_correlation_id()
+    ctx = request.app.state.agent_ctx
+    detail = await get_admin_customer_detail(ctx.db_pool, customer_id)
+    if detail is None:
+        return JSONResponse(status_code=404, content={"error": "customer not found"})
+    return detail
+
+
 @app.post("/api/webhooks/gmail")
 async def webhook_gmail(payload: WebhookPayload, request: Request, background_tasks: BackgroundTasks):
     cid = set_correlation_id()
@@ -282,8 +371,17 @@ async def webhook_gmail(payload: WebhookPayload, request: Request, background_ta
 
     if ctx.redis_client is None:
         logger.warning("Redis unavailable — falling back to sync mode (gmail)")
-        message = f"[Customer: {payload.from_address}, Channel: gmail] {payload.body}"
+        message = await _build_agent_input(ctx, payload.from_address, "gmail", payload.body)
         response = await run_agent(ctx, message)
+        background_tasks.add_task(
+            extract_and_store_memory_by_identifier,
+            ctx.db_pool,
+            ctx.openai_client,
+            payload.from_address,
+            payload.body,
+            response,
+            channel="gmail",
+        )
         return ChatResponse(response=response, correlation_id=cid)
 
     await set_job(ctx.redis_client, cid, {"status": "processing"})
@@ -300,8 +398,17 @@ async def webhook_whatsapp(payload: WebhookPayload, request: Request, background
 
     if ctx.redis_client is None:
         logger.warning("Redis unavailable — falling back to sync mode (whatsapp)")
-        message = f"[Customer: {payload.from_address}, Channel: whatsapp] {payload.body}"
+        message = await _build_agent_input(ctx, payload.from_address, "whatsapp", payload.body)
         response = await run_agent(ctx, message)
+        background_tasks.add_task(
+            extract_and_store_memory_by_identifier,
+            ctx.db_pool,
+            ctx.openai_client,
+            payload.from_address,
+            payload.body,
+            response,
+            channel="whatsapp",
+        )
         return ChatResponse(response=response, correlation_id=cid)
 
     await set_job(ctx.redis_client, cid, {"status": "processing"})

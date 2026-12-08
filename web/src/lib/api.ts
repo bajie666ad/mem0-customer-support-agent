@@ -1,4 +1,11 @@
-import type { ChatRequest, JobAccepted, JobStatus } from "./types";
+import type {
+  AdminCustomerDetail,
+  AdminCustomerSummary,
+  ChatRequest,
+  CustomerMemoriesResponse,
+  JobAccepted,
+  JobStatus,
+} from "./types";
 
 const API_URL =
   process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
@@ -38,4 +45,49 @@ export async function checkHealth(): Promise<boolean> {
   } catch {
     return false;
   }
+}
+
+export async function getCustomerMemories(
+  email: string,
+): Promise<CustomerMemoriesResponse> {
+  const res = await fetch(
+    `${API_URL}/api/memories?email=${encodeURIComponent(email)}`,
+  );
+  if (!res.ok) {
+    const body = await res.json().catch(() => ({}));
+    throw new Error(body.error ?? `Failed to load memories (${res.status})`);
+  }
+  return res.json();
+}
+
+export async function deleteCustomerMemory(memoryId: string): Promise<void> {
+  const res = await fetch(
+    `${API_URL}/api/memories/${encodeURIComponent(memoryId)}`,
+    { method: "DELETE" },
+  );
+  if (!res.ok) {
+    const body = await res.json().catch(() => ({}));
+    throw new Error(body.error ?? `Failed to delete memory (${res.status})`);
+  }
+}
+
+export async function getAdminCustomers(): Promise<AdminCustomerSummary[]> {
+  const res = await fetch(`${API_URL}/api/admin/customers`);
+  if (!res.ok) {
+    throw new Error(`Failed to load customers (${res.status})`);
+  }
+  const data = await res.json();
+  return data.customers ?? [];
+}
+
+export async function getAdminCustomerDetail(
+  customerId: string,
+): Promise<AdminCustomerDetail> {
+  const res = await fetch(
+    `${API_URL}/api/admin/customers/${encodeURIComponent(customerId)}`,
+  );
+  if (!res.ok) {
+    throw new Error(`Failed to load customer detail (${res.status})`);
+  }
+  return res.json();
 }

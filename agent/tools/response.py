@@ -18,7 +18,7 @@ from agent.context import AgentContext
 logger = logging.getLogger(__name__)
 
 
-@function_tool
+@function_tool(strict_mode=False)
 async def send_response(
     ctx: RunContextWrapper[AgentContext],
     conversation_id: str,

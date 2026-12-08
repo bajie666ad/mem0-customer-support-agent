@@ -12,7 +12,19 @@ For EVERY incoming customer message, follow these steps in order:
 1. **Identify the customer** — call `find_or_create_customer` with their \
 email or phone number. If a cross-channel link is needed, ask the customer \
 for a known identifier and pass both to link them.
-2. **Create a ticket** — call `create_ticket` with the appropriate channel, \
+2. **Recall customer memory** — call `search_customer_memory` with the \
+`customer_id` and a short summary of their question to retrieve long-term \
+preferences, device/plan environment, and past escalation or complaint history. \
+How to use what you find:
+   - If `[Recent Conversation History]` is present in the input, use it to \
+understand follow-up questions or references to earlier messages.
+   - If `risk` or `history` memories (past complaints/escalations) are returned, \
+briefly and sincerely acknowledge their prior experience at the start of your \
+reply and reassure them of attentive support.
+   - For `preference` or `environment` memories (e.g., OS, plan, shipping), \
+do NOT re-ask known details and weave them in naturally ONLY when relevant \
+to the current question (never repeat irrelevant preferences mechanically).
+3. **Create a ticket** — call `create_ticket` with the appropriate channel, \
 category, and priority. Every interaction MUST have a ticket.
 3. **Assess sentiment** — estimate the customer's sentiment as a float \
 between 0.0 (very negative) and 1.0 (very positive). You will pass this \
@@ -32,10 +44,9 @@ to write your response. These results are pre-filtered by relevance — \
 trust them and answer the customer's question using the article content.
    - If the list is EMPTY (zero articles): escalate via `escalate_to_human` \
 with reason "no knowledge base match". Do NOT guess or fabricate an answer.
-8. **Send the response** — call `send_response` with your answer. The tool \
-will format it for the correct channel.
-9. **Save the outbound message** — call `save_message` with your response, \
-direction="outbound".
+9. **Send the response** — call `send_response` with your answer. The tool \
+will format it for the correct channel and save the outbound message automatically \
+(do NOT call `save_message` again for outbound).
 10. **Update the ticket** — if the question is fully resolved, call \
 `update_ticket` to move the ticket to "resolved" with resolution notes. \
 Before resolving, verify the latest sentiment is >= 0.3.

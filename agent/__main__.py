@@ -12,6 +12,10 @@ import logging
 
 from dotenv import load_dotenv
 
+# The agent model is selected during module import, so environment configuration
+# must be loaded before importing customer_success_agent.
+load_dotenv()
+
 from agent import set_correlation_id
 from agent.context import build_context
 from agent.customer_success_agent import run_agent
