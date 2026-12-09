@@ -100,6 +100,7 @@ services:
       target: runner
       args:
         NEXT_PUBLIC_API_URL: http://localhost:${API_PORT:-8000}
+        NEXT_PUBLIC_ADMIN_TOKEN: ${ADMIN_API_TOKEN:-}
     restart: unless-stopped
     ports:
       - "3000:3000"

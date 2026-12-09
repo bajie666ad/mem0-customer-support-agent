@@ -41,7 +41,9 @@ COPY . .
 # NEXT_PUBLIC_* vars are baked into the client bundle at build time
 # Override via --build-arg when building for different environments
 ARG NEXT_PUBLIC_API_URL=http://localhost:8000
+ARG NEXT_PUBLIC_ADMIN_TOKEN=
 ENV NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
+ENV NEXT_PUBLIC_ADMIN_TOKEN=${NEXT_PUBLIC_ADMIN_TOKEN}
 
 # Build the Next.js application
 # With output: 'standalone' in next.config, this produces a self-contained server

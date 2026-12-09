@@ -9,6 +9,11 @@ import type {
 
 const API_URL =
   process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+const ADMIN_TOKEN = process.env.NEXT_PUBLIC_ADMIN_TOKEN ?? "";
+
+function adminHeaders(): HeadersInit {
+  return ADMIN_TOKEN ? { Authorization: `Bearer ${ADMIN_TOKEN}` } : {};
+}
 
 export async function submitChat(request: ChatRequest): Promise<JobAccepted> {
   const res = await fetch(`${API_URL}/api/chat`, {
@@ -52,6 +57,7 @@ export async function getCustomerMemories(
 ): Promise<CustomerMemoriesResponse> {
   const res = await fetch(
     `${API_URL}/api/memories?email=${encodeURIComponent(email)}`,
+    { headers: adminHeaders() },
   );
   if (!res.ok) {
     const body = await res.json().catch(() => ({}));
@@ -63,7 +69,7 @@ export async function getCustomerMemories(
 export async function deleteCustomerMemory(memoryId: string): Promise<void> {
   const res = await fetch(
     `${API_URL}/api/memories/${encodeURIComponent(memoryId)}`,
-    { method: "DELETE" },
+    { method: "DELETE", headers: adminHeaders() },
   );
   if (!res.ok) {
     const body = await res.json().catch(() => ({}));
@@ -72,7 +78,9 @@ export async function deleteCustomerMemory(memoryId: string): Promise<void> {
 }
 
 export async function getAdminCustomers(): Promise<AdminCustomerSummary[]> {
-  const res = await fetch(`${API_URL}/api/admin/customers`);
+  const res = await fetch(`${API_URL}/api/admin/customers`, {
+    headers: adminHeaders(),
+  });
   if (!res.ok) {
     throw new Error(`Failed to load customers (${res.status})`);
   }
@@ -85,6 +93,7 @@ export async function getAdminCustomerDetail(
 ): Promise<AdminCustomerDetail> {
   const res = await fetch(
     `${API_URL}/api/admin/customers/${encodeURIComponent(customerId)}`,
+    { headers: adminHeaders() },
   );
   if (!res.ok) {
     throw new Error(`Failed to load customer detail (${res.status})`);

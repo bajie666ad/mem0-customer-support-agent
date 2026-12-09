@@ -12,6 +12,8 @@ import asyncpg
 from openai import AsyncOpenAI
 
 from agent.embeddings import create_embeddings
+from agent.pii import mask_pii
+from agent.tracing import observe, update_span_metadata
 
 logger = logging.getLogger(__name__)
 
@@ -150,7 +152,9 @@ async def add_memories(
 
     Returns the number of memories added or updated.
     """
-    facts = await _extract_facts(openai_client, user_message, assistant_response, escalated=escalated)
+    masked_user = mask_pii(user_message)
+    masked_assistant = mask_pii(assistant_response)
+    facts = await _extract_facts(openai_client, masked_user, masked_assistant, escalated=escalated)
     if not facts:
         logger.debug("No durable facts extracted for customer %s", customer_id)
         return 0
@@ -177,9 +181,11 @@ async def add_memories(
         target_id = act.get("id")
 
         if op == "ADD" and mem_text:
+            mem_text = mask_pii(mem_text)
             to_embed_texts.append(mem_text)
             embed_targets.append({"op": "ADD", "memory": mem_text, "category": cat})
         elif op == "UPDATE" and mem_text and target_id and str(target_id) in valid_existing_ids:
+            mem_text = mask_pii(mem_text)
             to_embed_texts.append(mem_text)
             embed_targets.append({"op": "UPDATE", "id": str(target_id), "memory": mem_text, "category": cat})
         elif op == "DELETE" and target_id and str(target_id) in valid_existing_ids:
@@ -229,6 +235,7 @@ async def add_memories(
     return applied
 
 
+@observe(name="mem0.search_memories")
 async def search_memories(
     pool: asyncpg.Pool,
     openai_client: AsyncOpenAI,
@@ -239,6 +246,7 @@ async def search_memories(
     threshold: float = _MEMORY_SIMILARITY_THRESHOLD,
 ) -> list[dict]:
     """Semantic search over a customer's long-term memories, plus recent risk flags."""
+    update_span_metadata({"customer_id": customer_id, "top_k": top_k})
     query_vec = (await create_embeddings(openai_client, query))[0]
     vec_lit = _vec_literal(query_vec)
 
@@ -285,6 +293,7 @@ async def search_memories(
     return results[:top_k]
 
 
+@observe(name="mem0.extract_and_reconcile")
 async def extract_and_store_memory_by_identifier(
     pool: asyncpg.Pool,
     openai_client: AsyncOpenAI,
@@ -295,6 +304,7 @@ async def extract_and_store_memory_by_identifier(
     channel: str | None = None,
 ) -> None:
     """Background-safe helper: resolve customer_id from email/phone and extract memories."""
+    update_span_metadata({"channel": channel, "pii_masked": True})
     try:
         async with pool.acquire() as conn:
             customer_id = await conn.fetchval(

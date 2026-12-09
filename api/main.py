@@ -4,12 +4,14 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 from contextlib import asynccontextmanager
 
 from dotenv import load_dotenv
-from fastapi import BackgroundTasks, FastAPI, Query, Request
+from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException, Query, Request, Security
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel
 
 from agents import RunContextWrapper
@@ -30,10 +32,23 @@ from agent.memory import (
     list_admin_customers,
     list_memories_by_identifier,
 )
+from agent.tracing import observe, trace_context
 from agent.tools.customer import get_customer_history
 from agent.tools.ticket import get_ticket
 
 logger = logging.getLogger(__name__)
+_security = HTTPBearer(auto_error=False)
+
+
+def verify_admin_token(
+    credentials: HTTPAuthorizationCredentials | None = Security(_security),
+) -> None:
+    """Verify Bearer token for internal admin/memory endpoints."""
+    expected = os.getenv("ADMIN_API_TOKEN", "")
+    if not expected:
+        return
+    if not credentials or credentials.credentials != expected:
+        raise HTTPException(status_code=401, detail="Invalid or missing admin token")
 
 # ---------------------------------------------------------------------------
 # Pydantic models
@@ -130,6 +145,7 @@ async def _build_agent_input(ctx, identifier: str, channel: str, body: str) -> s
     return f"{recent}\n\n{base}" if recent else base
 
 
+@observe(name="chat.pipeline")
 async def _process_chat(
     job_id: str,
     identifier: str,
@@ -141,18 +157,19 @@ async def _process_chat(
     set_correlation_id(job_id)
     logger.info("Job %s started — background processing", job_id)
     try:
-        formatted_message = await _build_agent_input(ctx, identifier, channel, raw_message)
-        response = await run_agent(ctx, formatted_message)
-        await set_job(ctx.redis_client, job_id, {"status": "completed", "response": response})
-        logger.info("Job %s completed — response stored", job_id)
-        await extract_and_store_memory_by_identifier(
-            ctx.db_pool,
-            ctx.openai_client,
-            identifier,
-            raw_message,
-            response,
-            channel=channel,
-        )
+        with trace_context(user_id=identifier, session_id=job_id, tags=["customer-support", "mem0", channel]):
+            formatted_message = await _build_agent_input(ctx, identifier, channel, raw_message)
+            response = await run_agent(ctx, formatted_message)
+            await set_job(ctx.redis_client, job_id, {"status": "completed", "response": response})
+            logger.info("Job %s completed — response stored", job_id)
+            await extract_and_store_memory_by_identifier(
+                ctx.db_pool,
+                ctx.openai_client,
+                identifier,
+                raw_message,
+                response,
+                channel=channel,
+            )
     except Exception as exc:
         logger.exception("Job %s failed — %s", job_id, exc)
         await set_job(ctx.redis_client, job_id, {
@@ -324,7 +341,7 @@ async def customer_history(customer_id: str, request: Request):
     return data
 
 
-@app.get("/api/memories")
+@app.get("/api/memories", dependencies=[Depends(verify_admin_token)])
 async def get_memories(email: str = Query(..., min_length=1), request: Request = None):
     """List long-term memories stored for a customer email/identifier."""
     set_correlation_id()
@@ -332,7 +349,7 @@ async def get_memories(email: str = Query(..., min_length=1), request: Request =
     return await list_memories_by_identifier(ctx.db_pool, email.strip())
 
 
-@app.delete("/api/memories/{memory_id}")
+@app.delete("/api/memories/{memory_id}", dependencies=[Depends(verify_admin_token)])
 async def remove_memory(memory_id: str, request: Request):
     """Delete a single long-term customer memory (human correction)."""
     set_correlation_id()
@@ -343,7 +360,7 @@ async def remove_memory(memory_id: str, request: Request):
     return {"deleted": True, "id": memory_id}
 
 
-@app.get("/api/admin/customers")
+@app.get("/api/admin/customers", dependencies=[Depends(verify_admin_token)])
 async def admin_list_customers(request: Request):
     """List customers with memory and ticket summaries for the admin workbench."""
     set_correlation_id()
@@ -351,7 +368,7 @@ async def admin_list_customers(request: Request):
     return {"customers": await list_admin_customers(ctx.db_pool)}
 
 
-@app.get("/api/admin/customers/{customer_id}")
+@app.get("/api/admin/customers/{customer_id}", dependencies=[Depends(verify_admin_token)])
 async def admin_customer_detail(customer_id: str, request: Request):
     """Get full memories, tickets, and recent messages for a customer."""
     set_correlation_id()
