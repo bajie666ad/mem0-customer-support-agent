@@ -620,3 +620,37 @@ async def format_recent_context(
     except Exception:
         logger.exception("Failed to load recent conversation context for %s", identifier_value)
         return ""
+
+
+async def get_proactive_greeting(pool: asyncpg.Pool, identifier_value: str) -> dict:
+    """Return a warm, non-leaking proactive greeting for returning customers."""
+    try:
+        async with pool.acquire() as conn:
+            customer_id = await conn.fetchval(
+                "SELECT customer_id FROM customer_identifiers WHERE identifier_value = $1 LIMIT 1",
+                identifier_value.strip(),
+            )
+            if not customer_id:
+                return {"is_returning": False, "has_risk": False, "greeting": None}
+
+            has_risk = bool(
+                await conn.fetchval(
+                    "SELECT 1 FROM customer_memories "
+                    "WHERE customer_id = $1 AND category IN ('risk', 'history') LIMIT 1",
+                    customer_id,
+                )
+            )
+        if has_risk:
+            return {
+                "is_returning": True,
+                "has_risk": True,
+                "greeting": "欢迎回来！我们非常重视您此前的反馈与体验，今天有什么可以优先为您效劳的？",
+            }
+        return {
+            "is_returning": True,
+            "has_risk": False,
+            "greeting": "欢迎回来！很高兴再次为您服务，请问今天有什么可以帮您？",
+        }
+    except Exception:
+        logger.exception("Failed to build proactive greeting for %s", identifier_value)
+        return {"is_returning": False, "has_risk": False, "greeting": None}

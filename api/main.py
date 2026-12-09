@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import json
 import logging
 import os
@@ -10,7 +11,7 @@ from contextlib import asynccontextmanager
 from dotenv import load_dotenv
 from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException, Query, Request, Security
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel
 
@@ -23,12 +24,13 @@ load_dotenv()
 from agent import get_correlation_id, set_correlation_id
 from agent.cache import get_job, set_job
 from agent.context import build_context
-from agent.customer_success_agent import run_agent
+from agent.customer_success_agent import run_agent, run_agent_streamed
 from agent.memory import (
     delete_memory_by_id,
     extract_and_store_memory_by_identifier,
     format_recent_context,
     get_admin_customer_detail,
+    get_proactive_greeting,
     list_admin_customers,
     list_memories_by_identifier,
 )
@@ -294,6 +296,71 @@ async def chat(
     await set_job(ctx.redis_client, cid, {"status": "processing"})
     background_tasks.add_task(_process_chat, cid, req.email, req.channel, req.message, ctx)
     return JSONResponse(status_code=202, content=JobAccepted(job_id=cid).model_dump())
+
+
+def _sse_event(event: str, data: dict) -> str:
+    return f"event: {event}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n"
+
+
+@app.post("/api/chat/stream")
+async def chat_stream(req: ChatRequest, request: Request):
+    """Stream Multi-Agent progress and token deltas over Server-Sent Events (SSE)."""
+    cid = set_correlation_id()
+    ctx = request.app.state.agent_ctx
+    logger.info("Stream chat request — email=%s channel=%s", req.email, req.channel)
+
+    async def event_generator():
+        current_agent = "Triage Agent"
+        yield _sse_event("status", {"stage": "agent", "agent": current_agent, "correlation_id": cid})
+        try:
+            with trace_context(user_id=req.email, session_id=cid, tags=["customer-support", "mem0", "stream", req.channel]):
+                message = await _build_agent_input(ctx, req.email, req.channel, req.message)
+                streamed = run_agent_streamed(ctx, message)
+                async for ev in streamed.stream_events():
+                    if ev.type == "agent_updated_stream_event":
+                        current_agent = ev.new_agent.name
+                        yield _sse_event("status", {"stage": "agent", "agent": current_agent})
+                    elif ev.type == "run_item_stream_event" and getattr(ev, "name", "") == "tool_called":
+                        tool_name = getattr(getattr(ev.item, "raw_item", None), "name", None)
+                        if tool_name:
+                            yield _sse_event("status", {"stage": "tool", "tool": tool_name, "agent": current_agent})
+                    elif ev.type == "raw_response_event":
+                        data = getattr(ev, "data", None)
+                        if getattr(data, "type", None) == "response.output_text.delta" and current_agent != "Triage Agent":
+                            delta = getattr(data, "delta", "")
+                            if delta:
+                                yield _sse_event("delta", {"text": delta})
+
+                final_text = streamed.final_output or ""
+                yield _sse_event("done", {"response": final_text, "agent": current_agent, "correlation_id": cid})
+
+                asyncio.create_task(
+                    extract_and_store_memory_by_identifier(
+                        ctx.db_pool,
+                        ctx.openai_client,
+                        req.email,
+                        req.message,
+                        final_text,
+                        channel=req.channel,
+                    )
+                )
+        except Exception as exc:
+            logger.exception("Stream chat failed — %s", exc)
+            yield _sse_event("error", {"error": "An error occurred while processing your request."})
+
+    return StreamingResponse(
+        event_generator(),
+        media_type="text/event-stream",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+    )
+
+
+@app.get("/api/greeting")
+async def proactive_greeting(email: str = Query(..., min_length=3), request: Request = None):
+    """Return a warm proactive greeting when a returning customer enters their email."""
+    set_correlation_id()
+    ctx = request.app.state.agent_ctx
+    return await get_proactive_greeting(ctx.db_pool, email)
 
 
 @app.get("/api/jobs/{job_id}", response_model=JobStatus)

@@ -5,7 +5,7 @@ import { useConversation } from "@/hooks/useConversation";
 import { useHealthCheck } from "@/hooks/useHealthCheck";
 import { useJobPolling } from "@/hooks/useJobPolling";
 import { useCooldown } from "@/hooks/useCooldown";
-import { submitChat } from "@/lib/api";
+import { streamChat } from "@/lib/api";
 import { InitialForm } from "./InitialForm";
 import { ChatThread } from "./ChatThread";
 import { CustomerHeader } from "./CustomerHeader";
@@ -18,6 +18,7 @@ export function SupportForm() {
     addCustomerMessage,
     updateMessageStatus,
     setCustomerInfo,
+    upsertStreamingReply,
   } = useConversation();
   const { isHealthy } = useHealthCheck();
   const { isCoolingDown, startCooldown } = useCooldown();
@@ -83,13 +84,41 @@ export function SupportForm() {
       updateMessageStatus(msg.id, "processing");
 
       try {
-        const job = await submitChat({
-          name,
-          email,
-          message: messageText,
-          channel: "web",
-        });
-        setActiveJobId(job.job_id);
+        let accumulated = "";
+        let finished = false;
+        await streamChat(
+          { name, email, message: messageText, channel: "web" },
+          {
+            onDelta: (delta) => {
+              accumulated += delta;
+              upsertStreamingReply(msg.id, accumulated, false);
+            },
+            onDone: (res) => {
+              finished = true;
+              const finalText = res.response || accumulated;
+              upsertStreamingReply(msg.id, finalText, true);
+              setActiveJobId(null);
+              setActiveMessageId(null);
+              setIsSubmitting(false);
+              setError(null);
+              setLastSubmission(null);
+              startCooldown();
+            },
+            onError: (errMsg) => {
+              finished = true;
+              updateMessageStatus(msg.id, "failed", undefined, errMsg);
+              setActiveMessageId(null);
+              setIsSubmitting(false);
+              setError(errMsg);
+            },
+          },
+        );
+        if (!finished && accumulated) {
+          upsertStreamingReply(msg.id, accumulated, true);
+          setActiveMessageId(null);
+          setIsSubmitting(false);
+          startCooldown();
+        }
       } catch (err) {
         const errMsg =
           err instanceof Error ? err.message : "Failed to send message";
@@ -104,6 +133,8 @@ export function SupportForm() {
       setCustomerInfo,
       addCustomerMessage,
       updateMessageStatus,
+      upsertStreamingReply,
+      startCooldown,
     ],
   );
 

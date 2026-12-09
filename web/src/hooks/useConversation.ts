@@ -73,5 +73,46 @@ export function useConversation() {
     }));
   }, []);
 
-  return { conversation, addCustomerMessage, updateMessageStatus, setCustomerInfo };
+  const upsertStreamingReply = useCallback(
+    (customerMsgId: string, text: string, done: boolean) => {
+      setConversation((prev) => {
+        const messages = prev.messages.map((msg) =>
+          msg.id === customerMsgId
+            ? { ...msg, status: done ? ("completed" as const) : ("processing" as const) }
+            : msg,
+        );
+        const streamId = `stream-${customerMsgId}`;
+        const existingIdx = messages.findIndex((m) => m.id === streamId);
+        if (existingIdx >= 0) {
+          messages[existingIdx] = {
+            ...messages[existingIdx],
+            content: text,
+            status: done ? "completed" : "processing",
+          };
+        } else if (text) {
+          messages.push({
+            id: streamId,
+            role: "agent",
+            content: text,
+            timestamp: new Date(),
+            status: done ? "completed" : "processing",
+          });
+        }
+        return {
+          ...prev,
+          messages,
+          isFollowUpMode: prev.isFollowUpMode || done,
+        };
+      });
+    },
+    [],
+  );
+
+  return {
+    conversation,
+    addCustomerMessage,
+    updateMessageStatus,
+    setCustomerInfo,
+    upsertStreamingReply,
+  };
 }

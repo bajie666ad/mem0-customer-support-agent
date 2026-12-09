@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback, type FormEvent } from "react";
+import { getProactiveGreeting } from "@/lib/api";
 import type { ValidationErrors } from "@/lib/types";
 
 interface InitialFormProps {
@@ -17,6 +18,17 @@ export function InitialForm({ onSubmit, isSubmitting, isCoolingDown = false }: I
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [errors, setErrors] = useState<ValidationErrors>({});
+  const [greeting, setGreeting] = useState<string | null>(null);
+
+  const handleEmailBlur = useCallback(async () => {
+    const trimmed = email.trim();
+    if (!EMAIL_REGEX.test(trimmed)) {
+      setGreeting(null);
+      return;
+    }
+    const res = await getProactiveGreeting(trimmed);
+    setGreeting(res.greeting);
+  }, [email]);
 
   const validate = useCallback((): ValidationErrors => {
     const errs: ValidationErrors = {};
@@ -84,6 +96,7 @@ export function InitialForm({ onSubmit, isSubmitting, isCoolingDown = false }: I
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
+          onBlur={handleEmailBlur}
           disabled={isSubmitting}
           aria-describedby={errors.email ? "email-error" : undefined}
           aria-invalid={!!errors.email}
@@ -94,6 +107,11 @@ export function InitialForm({ onSubmit, isSubmitting, isCoolingDown = false }: I
           <p id="email-error" className="text-xs text-red-600" role="alert">
             {errors.email}
           </p>
+        )}
+        {greeting && (
+          <div className="mt-1 rounded-md border border-blue-200 bg-blue-50 px-3 py-2 text-xs text-blue-800">
+            {greeting}
+          </div>
         )}
       </div>
 
