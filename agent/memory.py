@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import json
 import logging
+import math
 import os
 import re
 import uuid
+from datetime import datetime, timezone
 
 import asyncpg
 from openai import AsyncOpenAI
@@ -19,7 +21,30 @@ logger = logging.getLogger(__name__)
 
 _DEFAULT_MODEL = "gpt-4o"
 _MEMORY_SIMILARITY_THRESHOLD = 0.20
+_RRF_K = 60
+_CATEGORY_HALF_LIFE_DAYS: dict[str, float] = {
+    "environment": 90.0,
+    "preference": 90.0,
+    "risk": 60.0,
+    "history": 30.0,
+    "general": 30.0,
+}
 _VALID_CATEGORIES = frozenset({"preference", "environment", "history", "risk", "general"})
+
+
+def compute_decay_weight(
+    updated_at: datetime,
+    category: str = "general",
+    *,
+    now: datetime | None = None,
+) -> float:
+    """Compute exponential time-decay weight exp(-ln(2) * age_days / half_life)."""
+    ref = now or datetime.now(timezone.utc)
+    if updated_at.tzinfo is None:
+        updated_at = updated_at.replace(tzinfo=timezone.utc)
+    age_days = max(0.0, (ref - updated_at).total_seconds() / 86400.0)
+    half_life = _CATEGORY_HALF_LIFE_DAYS.get(category, 30.0)
+    return math.exp(-math.log(2.0) * age_days / half_life)
 
 _EXTRACTION_PROMPT = """\
 You are a Customer Memory Extractor for a SaaS customer support system.
@@ -245,13 +270,15 @@ async def search_memories(
     top_k: int = 5,
     threshold: float = _MEMORY_SIMILARITY_THRESHOLD,
 ) -> list[dict]:
-    """Semantic search over a customer's long-term memories, plus recent risk flags."""
-    update_span_metadata({"customer_id": customer_id, "top_k": top_k})
+    """Hybrid RRF search (pgvector + tsvector/pg_trgm) with exponential time decay."""
+    update_span_metadata({"customer_id": customer_id, "top_k": top_k, "mode": "hybrid_rrf_decay"})
     query_vec = (await create_embeddings(openai_client, query))[0]
     vec_lit = _vec_literal(query_vec)
+    candidate_limit = max(top_k * 4, 20)
+    clean_query = (query or "").strip()
 
     async with pool.acquire() as conn:
-        rows = await conn.fetch(
+        vec_rows = await conn.fetch(
             f"SELECT id, memory, category, source_channel, updated_at, "
             f"  1 - (embedding <=> {vec_lit}::vector) AS similarity "
             f"FROM customer_memories "
@@ -262,34 +289,111 @@ async def search_memories(
             f"LIMIT $3",
             customer_id,
             threshold,
-            top_k,
+            candidate_limit,
         )
-        # Always surface recent high-risk memories even if semantic query differs
+        lex_rows = []
+        if clean_query:
+            lex_rows = await conn.fetch(
+                "SELECT id, memory, category, source_channel, updated_at, "
+                "  (ts_rank_cd(search_tsv, plainto_tsquery('simple', $2)) + "
+                "   COALESCE(similarity(memory, $2), 0.0) + "
+                "   CASE WHEN memory ILIKE '%' || $2 || '%' THEN 1.0 ELSE 0.0 END) AS lex_score "
+                "FROM customer_memories "
+                "WHERE customer_id = $1 "
+                "  AND (search_tsv @@ plainto_tsquery('simple', $2) "
+                "       OR memory ILIKE '%' || $2 || '%' "
+                "       OR similarity(memory, $2) > 0.12) "
+                "ORDER BY lex_score DESC, updated_at DESC "
+                "LIMIT $3",
+                customer_id,
+                clean_query,
+                candidate_limit,
+            )
+        # Always surface recent high-risk memories even if semantic/lexical query differs
         risk_rows = await conn.fetch(
-            "SELECT id, memory, category, source_channel, updated_at, 1.0 AS similarity "
+            "SELECT id, memory, category, source_channel, updated_at "
             "FROM customer_memories "
             "WHERE customer_id = $1 AND category = 'risk' "
             "ORDER BY updated_at DESC LIMIT 2",
             customer_id,
         )
 
-    seen_ids: set[str] = set()
-    results: list[dict] = []
-    for r in [*risk_rows, *rows]:
+    candidates: dict[str, dict] = {}
+    for rank, r in enumerate(vec_rows, start=1):
         rid = str(r["id"])
-        if rid in seen_ids:
-            continue
-        seen_ids.add(rid)
-        results.append(
+        candidates[rid] = {
+            "row": r,
+            "similarity": float(r["similarity"]),
+            "vec_rank": rank,
+            "lex_rank": None,
+        }
+    for rank, r in enumerate(lex_rows, start=1):
+        rid = str(r["id"])
+        if rid in candidates:
+            candidates[rid]["lex_rank"] = rank
+        else:
+            candidates[rid] = {
+                "row": r,
+                "similarity": 0.0,
+                "vec_rank": None,
+                "lex_rank": rank,
+            }
+
+    now = datetime.now(timezone.utc)
+    scored: list[dict] = []
+    for rid, item in candidates.items():
+        r = item["row"]
+        rrf = (
+            (1.0 / (_RRF_K + item["vec_rank"]) if item["vec_rank"] is not None else 0.0)
+            + (1.0 / (_RRF_K + item["lex_rank"]) if item["lex_rank"] is not None else 0.0)
+        )
+        decay = compute_decay_weight(r["updated_at"], r["category"], now=now)
+        final_score = rrf * decay
+        scored.append(
             {
                 "id": rid,
                 "memory": r["memory"],
                 "category": r["category"],
                 "source_channel": r["source_channel"],
-                "similarity": round(float(r["similarity"]), 4),
+                "similarity": round(item["similarity"], 4),
+                "rrf_score": round(rrf, 6),
+                "decay_weight": round(decay, 4),
+                "final_score": round(final_score, 6),
                 "updated_at": str(r["updated_at"]),
             }
         )
+
+    scored.sort(key=lambda x: x["final_score"], reverse=True)
+
+    # Pin risk memories at the front if not already present
+    results: list[dict] = []
+    seen_ids: set[str] = set()
+    scored_by_id = {item["id"]: item for item in scored}
+    for r in risk_rows:
+        rid = str(r["id"])
+        if rid in scored_by_id:
+            results.append(scored_by_id[rid])
+        else:
+            decay = compute_decay_weight(r["updated_at"], r["category"], now=now)
+            results.append(
+                {
+                    "id": rid,
+                    "memory": r["memory"],
+                    "category": r["category"],
+                    "source_channel": r["source_channel"],
+                    "similarity": 1.0,
+                    "rrf_score": 0.0,
+                    "decay_weight": round(decay, 4),
+                    "final_score": round(decay, 6),
+                    "updated_at": str(r["updated_at"]),
+                }
+            )
+        seen_ids.add(rid)
+
+    for item in scored:
+        if item["id"] not in seen_ids:
+            results.append(item)
+            seen_ids.add(item["id"])
     return results[:top_k]
 
 
