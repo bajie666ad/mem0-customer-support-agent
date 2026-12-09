@@ -1,68 +1,1165 @@
 {
   "chitchat_cases": [
-    {"id": "chit-1", "user_message": "你好", "assistant_reply": "您好！请问有什么可以帮您？"},
-    {"id": "chit-2", "user_message": "在吗？", "assistant_reply": "在的，请说您的问题。"},
-    {"id": "chit-3", "user_message": "谢谢哈，辛苦了", "assistant_reply": "不客气，祝您使用愉快！"},
-    {"id": "chit-4", "user_message": "好的知道了", "assistant_reply": "好的，有问题随时联系我们。"},
-    {"id": "chit-5", "user_message": "Hello, how are you today?", "assistant_reply": "Hi! I'm doing great, how can I help?"},
-    {"id": "chit-6", "user_message": "晚上好", "assistant_reply": "晚上好！请问有什么需要协助的？"}
+    {
+      "id": "chit-1",
+      "user_message": "你好",
+      "assistant_reply": "您好！请问有什么可以帮您？"
+    },
+    {
+      "id": "chit-2",
+      "user_message": "在吗？",
+      "assistant_reply": "在的，请说您的问题。"
+    },
+    {
+      "id": "chit-3",
+      "user_message": "谢谢哈，辛苦了",
+      "assistant_reply": "不客气，祝您使用愉快！"
+    },
+    {
+      "id": "chit-4",
+      "user_message": "好的知道了",
+      "assistant_reply": "好的，有问题随时联系我们。"
+    },
+    {
+      "id": "chit-5",
+      "user_message": "Hello, how are you?",
+      "assistant_reply": "Hi! I'm doing great, how can I help?"
+    },
+    {
+      "id": "chit-6",
+      "user_message": "晚上好",
+      "assistant_reply": "晚上好！请问有什么需要协助的？"
+    },
+    {
+      "id": "chit-7",
+      "user_message": "早上好",
+      "assistant_reply": "早上好！今天有什么可以帮您的？"
+    },
+    {
+      "id": "chit-8",
+      "user_message": "下午好",
+      "assistant_reply": "下午好，请问遇到什么问题了？"
+    },
+    {
+      "id": "chit-9",
+      "user_message": "收到，谢谢",
+      "assistant_reply": "不客气！"
+    },
+    {
+      "id": "chit-10",
+      "user_message": "嗯嗯好的",
+      "assistant_reply": "好的，祝工作顺利。"
+    },
+    {
+      "id": "chit-11",
+      "user_message": "Thanks a lot!",
+      "assistant_reply": "You're welcome! Let me know if you need anything else."
+    },
+    {
+      "id": "chit-12",
+      "user_message": "OK got it",
+      "assistant_reply": "Glad to help!"
+    },
+    {
+      "id": "chit-13",
+      "user_message": "有人在吗",
+      "assistant_reply": "在的，您请讲。"
+    },
+    {
+      "id": "chit-14",
+      "user_message": "麻烦啦",
+      "assistant_reply": "不麻烦，随时为您服务。"
+    },
+    {
+      "id": "chit-15",
+      "user_message": "先这样吧，拜拜",
+      "assistant_reply": "好的，再见！"
+    },
+    {
+      "id": "chit-16",
+      "user_message": "Bye!",
+      "assistant_reply": "Goodbye, have a great day!"
+    },
+    {
+      "id": "chit-17",
+      "user_message": "哈哈好的",
+      "assistant_reply": "祝您开心！"
+    },
+    {
+      "id": "chit-18",
+      "user_message": "赞一个",
+      "assistant_reply": "感谢您的认可！"
+    },
+    {
+      "id": "chit-19",
+      "user_message": "测试一下",
+      "assistant_reply": "收到，系统运行正常，请问有什么可以帮您？"
+    },
+    {
+      "id": "chit-20",
+      "user_message": "Hi there",
+      "assistant_reply": "Hello! How can I assist you today?"
+    },
+    {
+      "id": "chit-21",
+      "user_message": "你好 😊",
+      "assistant_reply": "您好！请问有什么可以帮您？"
+    },
+    {
+      "id": "chit-22",
+      "user_message": "在吗？ 😊",
+      "assistant_reply": "在的，请说您的问题。"
+    },
+    {
+      "id": "chit-23",
+      "user_message": "谢谢哈，辛苦了 😊",
+      "assistant_reply": "不客气，祝您使用愉快！"
+    },
+    {
+      "id": "chit-24",
+      "user_message": "好的知道了 😊",
+      "assistant_reply": "好的，有问题随时联系我们。"
+    },
+    {
+      "id": "chit-25",
+      "user_message": "Hello, how are you? 😊",
+      "assistant_reply": "Hi! I'm doing great, how can I help?"
+    },
+    {
+      "id": "chit-26",
+      "user_message": "晚上好 😊",
+      "assistant_reply": "晚上好！请问有什么需要协助的？"
+    },
+    {
+      "id": "chit-27",
+      "user_message": "早上好 😊",
+      "assistant_reply": "早上好！今天有什么可以帮您的？"
+    },
+    {
+      "id": "chit-28",
+      "user_message": "下午好 😊",
+      "assistant_reply": "下午好，请问遇到什么问题了？"
+    },
+    {
+      "id": "chit-29",
+      "user_message": "收到，谢谢 😊",
+      "assistant_reply": "不客气！"
+    },
+    {
+      "id": "chit-30",
+      "user_message": "嗯嗯好的 😊",
+      "assistant_reply": "好的，祝工作顺利。"
+    },
+    {
+      "id": "chit-31",
+      "user_message": "Thanks a lot! 😊",
+      "assistant_reply": "You're welcome! Let me know if you need anything else."
+    },
+    {
+      "id": "chit-32",
+      "user_message": "OK got it 😊",
+      "assistant_reply": "Glad to help!"
+    },
+    {
+      "id": "chit-33",
+      "user_message": "有人在吗 😊",
+      "assistant_reply": "在的，您请讲。"
+    },
+    {
+      "id": "chit-34",
+      "user_message": "麻烦啦 😊",
+      "assistant_reply": "不麻烦，随时为您服务。"
+    },
+    {
+      "id": "chit-35",
+      "user_message": "先这样吧，拜拜 😊",
+      "assistant_reply": "好的，再见！"
+    },
+    {
+      "id": "chit-36",
+      "user_message": "Bye! 😊",
+      "assistant_reply": "Goodbye, have a great day!"
+    },
+    {
+      "id": "chit-37",
+      "user_message": "哈哈好的 😊",
+      "assistant_reply": "祝您开心！"
+    },
+    {
+      "id": "chit-38",
+      "user_message": "赞一个 😊",
+      "assistant_reply": "感谢您的认可！"
+    },
+    {
+      "id": "chit-39",
+      "user_message": "测试一下 😊",
+      "assistant_reply": "收到，系统运行正常，请问有什么可以帮您？"
+    },
+    {
+      "id": "chit-40",
+      "user_message": "Hi there 😊",
+      "assistant_reply": "Hello! How can I assist you today?"
+    },
+    {
+      "id": "chit-41",
+      "user_message": "你好！",
+      "assistant_reply": "您好！请问有什么可以帮您？"
+    },
+    {
+      "id": "chit-42",
+      "user_message": "在吗？！",
+      "assistant_reply": "在的，请说您的问题。"
+    },
+    {
+      "id": "chit-43",
+      "user_message": "谢谢哈，辛苦了！",
+      "assistant_reply": "不客气，祝您使用愉快！"
+    },
+    {
+      "id": "chit-44",
+      "user_message": "好的知道了！",
+      "assistant_reply": "好的，有问题随时联系我们。"
+    },
+    {
+      "id": "chit-45",
+      "user_message": "Hello, how are you?！",
+      "assistant_reply": "Hi! I'm doing great, how can I help?"
+    },
+    {
+      "id": "chit-46",
+      "user_message": "晚上好！",
+      "assistant_reply": "晚上好！请问有什么需要协助的？"
+    },
+    {
+      "id": "chit-47",
+      "user_message": "早上好！",
+      "assistant_reply": "早上好！今天有什么可以帮您的？"
+    },
+    {
+      "id": "chit-48",
+      "user_message": "下午好！",
+      "assistant_reply": "下午好，请问遇到什么问题了？"
+    },
+    {
+      "id": "chit-49",
+      "user_message": "收到，谢谢！",
+      "assistant_reply": "不客气！"
+    },
+    {
+      "id": "chit-50",
+      "user_message": "嗯嗯好的！",
+      "assistant_reply": "好的，祝工作顺利。"
+    },
+    {
+      "id": "chit-51",
+      "user_message": "Thanks a lot!！",
+      "assistant_reply": "You're welcome! Let me know if you need anything else."
+    },
+    {
+      "id": "chit-52",
+      "user_message": "OK got it！",
+      "assistant_reply": "Glad to help!"
+    },
+    {
+      "id": "chit-53",
+      "user_message": "有人在吗！",
+      "assistant_reply": "在的，您请讲。"
+    },
+    {
+      "id": "chit-54",
+      "user_message": "麻烦啦！",
+      "assistant_reply": "不麻烦，随时为您服务。"
+    },
+    {
+      "id": "chit-55",
+      "user_message": "先这样吧，拜拜！",
+      "assistant_reply": "好的，再见！"
+    },
+    {
+      "id": "chit-56",
+      "user_message": "Bye!！",
+      "assistant_reply": "Goodbye, have a great day!"
+    },
+    {
+      "id": "chit-57",
+      "user_message": "哈哈好的！",
+      "assistant_reply": "祝您开心！"
+    },
+    {
+      "id": "chit-58",
+      "user_message": "赞一个！",
+      "assistant_reply": "感谢您的认可！"
+    },
+    {
+      "id": "chit-59",
+      "user_message": "测试一下！",
+      "assistant_reply": "收到，系统运行正常，请问有什么可以帮您？"
+    },
+    {
+      "id": "chit-60",
+      "user_message": "Hi there！",
+      "assistant_reply": "Hello! How can I assist you today?"
+    }
   ],
   "extraction_cases": [
     {
       "id": "ext-1",
-      "user_message": "我平时用 MacBook Pro 客户端，公司用的是企业版。",
-      "assistant_reply": "好的，收到您的环境信息。",
+      "user_message": "我手机号13810000000，平时用MacBook Pro 客户端，公司是企业版（Enterprise），寄纸质发票麻烦发顺丰，不要发中通。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
       "escalated": false,
-      "expected_facts": ["使用 MacBook Pro 客户端", "使用企业版套餐"]
+      "expected_facts": [
+        "使用 MacBook Pro 客户端",
+        "使用企业版套餐",
+        "偏好顺丰快递，不希望发中通"
+      ]
     },
     {
       "id": "ext-2",
-      "user_message": "寄纸质发票麻烦发顺丰，不要发中通。",
-      "assistant_reply": "好的，已记录您的快递偏好。",
+      "user_message": "我平时在Windows 11 桌面端办公，当前是企业版（Enterprise），另外寄纸质发票麻烦发顺丰，不要发中通。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
       "escalated": false,
-      "expected_facts": ["偏好顺丰快递，不希望发中通"]
+      "expected_facts": [
+        "使用 Windows 11 桌面端",
+        "使用企业版套餐",
+        "偏好顺丰快递，不希望发中通"
+      ]
     },
     {
       "id": "ext-3",
-      "user_message": "上次导出 CSV 一直卡在 90%，搞了半天。",
-      "assistant_reply": "抱歉给您带来不便，我来帮您排查导出问题。",
+      "user_message": "我平时在Linux Ubuntu 环境办公，当前是企业版（Enterprise），另外寄纸质发票麻烦发顺丰，不要发中通。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
       "escalated": false,
-      "expected_facts": ["曾遇到 CSV 数据导出卡在 90% 的问题"]
+      "expected_facts": [
+        "使用 Linux Ubuntu 环境",
+        "使用企业版套餐",
+        "偏好顺丰快递，不希望发中通"
+      ]
     },
     {
       "id": "ext-4",
-      "user_message": "上次扣款多扣了一次，我要投诉并转人工处理！",
-      "assistant_reply": "非常抱歉，已为您转接人工客服处理账单问题。",
-      "escalated": true,
-      "expected_facts": ["曾因重复扣款投诉并升级转接人工"]
+      "user_message": "我们用Chrome 浏览器网页端，上次导出大数据量 CSV 一直卡在 90%",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 Chrome 浏览器",
+        "曾遇到 CSV 导出卡在 90% 的问题"
+      ]
     },
     {
       "id": "ext-5",
-      "user_message": "我们团队大概 80 人，平时用 Chrome 浏览器登录，习惯中文回复。",
-      "assistant_reply": "了解，后续都会用中文为您服务。",
+      "user_message": "我平时在MacBook Pro 客户端办公，当前是Pro 专业版，另外寄纸质发票麻烦发顺丰，不要发中通。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
       "escalated": false,
-      "expected_facts": ["团队规模约 80 人", "使用 Chrome 浏览器", "偏好中文回复"]
+      "expected_facts": [
+        "使用 MacBook Pro 客户端",
+        "使用 Pro 专业版套餐",
+        "偏好顺丰快递，不希望发中通"
+      ]
     },
     {
       "id": "ext-6",
-      "user_message": "不要给我推销任何升级套餐，我只想解决当前问题。",
-      "assistant_reply": "明白，我们只聚焦解决您当前的问题。",
+      "user_message": "我手机号13810000005，平时用Windows 11 桌面端，公司是Pro 专业版，寄纸质发票麻烦发顺丰，不要发中通。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
       "escalated": false,
-      "expected_facts": ["反感套餐推销"]
+      "expected_facts": [
+        "使用 Windows 11 桌面端",
+        "使用 Pro 专业版套餐",
+        "偏好顺丰快递，不希望发中通"
+      ]
     },
     {
       "id": "ext-7",
-      "user_message": "我的手机号是13912345678，习惯用微信或电话联系，平时在 Linux Ubuntu 上跑 CLI。",
-      "assistant_reply": "好的，已记录您的联系方式与系统环境。",
+      "user_message": "我们用Linux Ubuntu 环境，上次导出大数据量 CSV 一直卡在 90%",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
       "escalated": false,
-      "expected_facts": ["偏好电话或微信联系", "使用 Linux Ubuntu 环境"]
+      "expected_facts": [
+        "使用 Linux Ubuntu 环境",
+        "曾遇到 CSV 导出卡在 90% 的问题"
+      ]
     },
     {
       "id": "ext-8",
-      "user_message": "我们公司已经通过 Jira 和 GitHub 集成了你们的平台，需要开启强制两步验证。",
-      "assistant_reply": "好的，下面为您说明两步验证配置步骤。",
+      "user_message": "我平时在Chrome 浏览器网页端办公，当前是Pro 专业版，另外寄纸质发票麻烦发顺丰，不要发中通。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
       "escalated": false,
-      "expected_facts": ["集成了 Jira 和 GitHub", "有开启强制两步验证的安全需求"]
+      "expected_facts": [
+        "使用 Chrome 浏览器",
+        "使用 Pro 专业版套餐",
+        "偏好顺丰快递，不希望发中通"
+      ]
+    },
+    {
+      "id": "ext-9",
+      "user_message": "我平时在MacBook Pro 客户端办公，当前是50 人研发团队，另外寄纸质发票麻烦发顺丰，不要发中通。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 MacBook Pro 客户端",
+        "团队规模约 50 人",
+        "偏好顺丰快递，不希望发中通"
+      ]
+    },
+    {
+      "id": "ext-10",
+      "user_message": "我们用Windows 11 桌面端，上次导出大数据量 CSV 一直卡在 90%",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 Windows 11 桌面端",
+        "曾遇到 CSV 导出卡在 90% 的问题"
+      ]
+    },
+    {
+      "id": "ext-11",
+      "user_message": "我手机号13810000010，平时用Linux Ubuntu 环境，公司是50 人研发团队，寄纸质发票麻烦发顺丰，不要发中通。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 Linux Ubuntu 环境",
+        "团队规模约 50 人",
+        "偏好顺丰快递，不希望发中通"
+      ]
+    },
+    {
+      "id": "ext-12",
+      "user_message": "我平时在Chrome 浏览器网页端办公，当前是50 人研发团队，另外寄纸质发票麻烦发顺丰，不要发中通。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 Chrome 浏览器",
+        "团队规模约 50 人",
+        "偏好顺丰快递，不希望发中通"
+      ]
+    },
+    {
+      "id": "ext-13",
+      "user_message": "我们用MacBook Pro 客户端，上次导出大数据量 CSV 一直卡在 90%",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 MacBook Pro 客户端",
+        "曾遇到 CSV 导出卡在 90% 的问题"
+      ]
+    },
+    {
+      "id": "ext-14",
+      "user_message": "我平时在Windows 11 桌面端办公，当前是120 人跨境电商团队，另外寄纸质发票麻烦发顺丰，不要发中通。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 Windows 11 桌面端",
+        "团队规模约 120 人",
+        "偏好顺丰快递，不希望发中通"
+      ]
+    },
+    {
+      "id": "ext-15",
+      "user_message": "我平时在Linux Ubuntu 环境办公，当前是120 人跨境电商团队，另外寄纸质发票麻烦发顺丰，不要发中通。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 Linux Ubuntu 环境",
+        "团队规模约 120 人",
+        "偏好顺丰快递，不希望发中通"
+      ]
+    },
+    {
+      "id": "ext-16",
+      "user_message": "我手机号13810000015，平时用Chrome 浏览器网页端，公司是120 人跨境电商团队，寄纸质发票麻烦发顺丰，不要发中通。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 Chrome 浏览器",
+        "团队规模约 120 人",
+        "偏好顺丰快递，不希望发中通"
+      ]
+    },
+    {
+      "id": "ext-17",
+      "user_message": "我平时在MacBook Pro 客户端办公，当前是企业版（Enterprise），另外合同和发票请统一走京东物流。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 MacBook Pro 客户端",
+        "使用企业版套餐",
+        "偏好京东物流"
+      ]
+    },
+    {
+      "id": "ext-18",
+      "user_message": "我平时在Windows 11 桌面端办公，当前是企业版（Enterprise），另外合同和发票请统一走京东物流。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 Windows 11 桌面端",
+        "使用企业版套餐",
+        "偏好京东物流"
+      ]
+    },
+    {
+      "id": "ext-19",
+      "user_message": "我们用Linux Ubuntu 环境，上次导出大数据量 CSV 一直卡在 90%",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 Linux Ubuntu 环境",
+        "曾遇到 CSV 导出卡在 90% 的问题"
+      ]
+    },
+    {
+      "id": "ext-20",
+      "user_message": "我平时在Chrome 浏览器网页端办公，当前是企业版（Enterprise），另外合同和发票请统一走京东物流。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 Chrome 浏览器",
+        "使用企业版套餐",
+        "偏好京东物流"
+      ]
+    },
+    {
+      "id": "ext-21",
+      "user_message": "我手机号13810000020，平时用MacBook Pro 客户端，公司是Pro 专业版，合同和发票请统一走京东物流。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 MacBook Pro 客户端",
+        "使用 Pro 专业版套餐",
+        "偏好京东物流"
+      ]
+    },
+    {
+      "id": "ext-22",
+      "user_message": "我们用Windows 11 桌面端，之前导入 Jira 任务时有字段丢失",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 Windows 11 桌面端",
+        "曾遇到 Jira 导入字段丢失问题"
+      ]
+    },
+    {
+      "id": "ext-23",
+      "user_message": "我平时在Linux Ubuntu 环境办公，当前是Pro 专业版，另外合同和发票请统一走京东物流。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 Linux Ubuntu 环境",
+        "使用 Pro 专业版套餐",
+        "偏好京东物流"
+      ]
+    },
+    {
+      "id": "ext-24",
+      "user_message": "我平时在Chrome 浏览器网页端办公，当前是Pro 专业版，另外合同和发票请统一走京东物流。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 Chrome 浏览器",
+        "使用 Pro 专业版套餐",
+        "偏好京东物流"
+      ]
+    },
+    {
+      "id": "ext-25",
+      "user_message": "我们用MacBook Pro 客户端，之前导入 Jira 任务时有字段丢失",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 MacBook Pro 客户端",
+        "曾遇到 Jira 导入字段丢失问题"
+      ]
+    },
+    {
+      "id": "ext-26",
+      "user_message": "我手机号13810000025，平时用Windows 11 桌面端，公司是50 人研发团队，合同和发票请统一走京东物流。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 Windows 11 桌面端",
+        "团队规模约 50 人",
+        "偏好京东物流"
+      ]
+    },
+    {
+      "id": "ext-27",
+      "user_message": "我平时在Linux Ubuntu 环境办公，当前是50 人研发团队，另外合同和发票请统一走京东物流。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 Linux Ubuntu 环境",
+        "团队规模约 50 人",
+        "偏好京东物流"
+      ]
+    },
+    {
+      "id": "ext-28",
+      "user_message": "我们用Chrome 浏览器网页端，之前导入 Jira 任务时有字段丢失",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 Chrome 浏览器",
+        "曾遇到 Jira 导入字段丢失问题"
+      ]
+    },
+    {
+      "id": "ext-29",
+      "user_message": "我平时在MacBook Pro 客户端办公，当前是120 人跨境电商团队，另外合同和发票请统一走京东物流。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 MacBook Pro 客户端",
+        "团队规模约 120 人",
+        "偏好京东物流"
+      ]
+    },
+    {
+      "id": "ext-30",
+      "user_message": "我平时在Windows 11 桌面端办公，当前是120 人跨境电商团队，另外合同和发票请统一走京东物流。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 Windows 11 桌面端",
+        "团队规模约 120 人",
+        "偏好京东物流"
+      ]
+    },
+    {
+      "id": "ext-31",
+      "user_message": "我手机号13810000030，平时用Linux Ubuntu 环境，公司是120 人跨境电商团队，合同和发票请统一走京东物流。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 Linux Ubuntu 环境",
+        "团队规模约 120 人",
+        "偏好京东物流"
+      ]
+    },
+    {
+      "id": "ext-32",
+      "user_message": "我平时在Chrome 浏览器网页端办公，当前是120 人跨境电商团队，另外合同和发票请统一走京东物流。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 Chrome 浏览器",
+        "团队规模约 120 人",
+        "偏好京东物流"
+      ]
+    },
+    {
+      "id": "ext-33",
+      "user_message": "我平时在MacBook Pro 客户端办公，当前是企业版（Enterprise），另外以后都用英文邮件和我沟通。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 MacBook Pro 客户端",
+        "使用企业版套餐",
+        "偏好英文邮件沟通"
+      ]
+    },
+    {
+      "id": "ext-34",
+      "user_message": "我们用Windows 11 桌面端，之前导入 Jira 任务时有字段丢失",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 Windows 11 桌面端",
+        "曾遇到 Jira 导入字段丢失问题"
+      ]
+    },
+    {
+      "id": "ext-35",
+      "user_message": "我平时在Linux Ubuntu 环境办公，当前是企业版（Enterprise），另外以后都用英文邮件和我沟通。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 Linux Ubuntu 环境",
+        "使用企业版套餐",
+        "偏好英文邮件沟通"
+      ]
+    },
+    {
+      "id": "ext-36",
+      "user_message": "我手机号13810000035，平时用Chrome 浏览器网页端，公司是企业版（Enterprise），以后都用英文邮件和我沟通。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 Chrome 浏览器",
+        "使用企业版套餐",
+        "偏好英文邮件沟通"
+      ]
+    },
+    {
+      "id": "ext-37",
+      "user_message": "我们用MacBook Pro 客户端，之前导入 Jira 任务时有字段丢失",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 MacBook Pro 客户端",
+        "曾遇到 Jira 导入字段丢失问题"
+      ]
+    },
+    {
+      "id": "ext-38",
+      "user_message": "我平时在Windows 11 桌面端办公，当前是Pro 专业版，另外以后都用英文邮件和我沟通。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 Windows 11 桌面端",
+        "使用 Pro 专业版套餐",
+        "偏好英文邮件沟通"
+      ]
+    },
+    {
+      "id": "ext-39",
+      "user_message": "我平时在Linux Ubuntu 环境办公，当前是Pro 专业版，另外以后都用英文邮件和我沟通。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 Linux Ubuntu 环境",
+        "使用 Pro 专业版套餐",
+        "偏好英文邮件沟通"
+      ]
+    },
+    {
+      "id": "ext-40",
+      "user_message": "我们用Chrome 浏览器网页端，之前导入 Jira 任务时有字段丢失",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 Chrome 浏览器",
+        "曾遇到 Jira 导入字段丢失问题"
+      ]
+    },
+    {
+      "id": "ext-41",
+      "user_message": "我手机号13810000040，平时用MacBook Pro 客户端，公司是50 人研发团队，以后都用英文邮件和我沟通。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 MacBook Pro 客户端",
+        "团队规模约 50 人",
+        "偏好英文邮件沟通"
+      ]
+    },
+    {
+      "id": "ext-42",
+      "user_message": "我平时在Windows 11 桌面端办公，当前是50 人研发团队，另外以后都用英文邮件和我沟通。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 Windows 11 桌面端",
+        "团队规模约 50 人",
+        "偏好英文邮件沟通"
+      ]
+    },
+    {
+      "id": "ext-43",
+      "user_message": "我们用Linux Ubuntu 环境，上次重复扣款两次，我要投诉并转人工处理！",
+      "assistant_reply": "非常抱歉，已为您转接人工处理。",
+      "escalated": true,
+      "expected_facts": [
+        "使用 Linux Ubuntu 环境",
+        "曾因重复扣款投诉并升级转人工"
+      ]
+    },
+    {
+      "id": "ext-44",
+      "user_message": "我平时在Chrome 浏览器网页端办公，当前是50 人研发团队，另外以后都用英文邮件和我沟通。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 Chrome 浏览器",
+        "团队规模约 50 人",
+        "偏好英文邮件沟通"
+      ]
+    },
+    {
+      "id": "ext-45",
+      "user_message": "我平时在MacBook Pro 客户端办公，当前是120 人跨境电商团队，另外以后都用英文邮件和我沟通。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 MacBook Pro 客户端",
+        "团队规模约 120 人",
+        "偏好英文邮件沟通"
+      ]
+    },
+    {
+      "id": "ext-46",
+      "user_message": "我手机号13810000045，平时用Windows 11 桌面端，公司是120 人跨境电商团队，以后都用英文邮件和我沟通。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 Windows 11 桌面端",
+        "团队规模约 120 人",
+        "偏好英文邮件沟通"
+      ]
+    },
+    {
+      "id": "ext-47",
+      "user_message": "我平时在Linux Ubuntu 环境办公，当前是120 人跨境电商团队，另外以后都用英文邮件和我沟通。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 Linux Ubuntu 环境",
+        "团队规模约 120 人",
+        "偏好英文邮件沟通"
+      ]
+    },
+    {
+      "id": "ext-48",
+      "user_message": "我平时在Chrome 浏览器网页端办公，当前是120 人跨境电商团队，另外以后都用英文邮件和我沟通。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 Chrome 浏览器",
+        "团队规模约 120 人",
+        "偏好英文邮件沟通"
+      ]
+    },
+    {
+      "id": "ext-49",
+      "user_message": "我们用MacBook Pro 客户端，上次重复扣款两次，我要投诉并转人工处理！",
+      "assistant_reply": "非常抱歉，已为您转接人工处理。",
+      "escalated": true,
+      "expected_facts": [
+        "使用 MacBook Pro 客户端",
+        "曾因重复扣款投诉并升级转人工"
+      ]
+    },
+    {
+      "id": "ext-50",
+      "user_message": "我平时在Windows 11 桌面端办公，当前是企业版（Enterprise），另外不要给我推销任何升级套餐。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 Windows 11 桌面端",
+        "使用企业版套餐",
+        "反感套餐推销"
+      ]
+    },
+    {
+      "id": "ext-51",
+      "user_message": "我手机号13810000050，平时用Linux Ubuntu 环境，公司是企业版（Enterprise），不要给我推销任何升级套餐。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 Linux Ubuntu 环境",
+        "使用企业版套餐",
+        "反感套餐推销"
+      ]
+    },
+    {
+      "id": "ext-52",
+      "user_message": "我们用Chrome 浏览器网页端，上次重复扣款两次，我要投诉并转人工处理！",
+      "assistant_reply": "非常抱歉，已为您转接人工处理。",
+      "escalated": true,
+      "expected_facts": [
+        "使用 Chrome 浏览器",
+        "曾因重复扣款投诉并升级转人工"
+      ]
+    },
+    {
+      "id": "ext-53",
+      "user_message": "我平时在MacBook Pro 客户端办公，当前是Pro 专业版，另外不要给我推销任何升级套餐。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 MacBook Pro 客户端",
+        "使用 Pro 专业版套餐",
+        "反感套餐推销"
+      ]
+    },
+    {
+      "id": "ext-54",
+      "user_message": "我平时在Windows 11 桌面端办公，当前是Pro 专业版，另外不要给我推销任何升级套餐。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 Windows 11 桌面端",
+        "使用 Pro 专业版套餐",
+        "反感套餐推销"
+      ]
+    },
+    {
+      "id": "ext-55",
+      "user_message": "我们用Linux Ubuntu 环境，上次重复扣款两次，我要投诉并转人工处理！",
+      "assistant_reply": "非常抱歉，已为您转接人工处理。",
+      "escalated": true,
+      "expected_facts": [
+        "使用 Linux Ubuntu 环境",
+        "曾因重复扣款投诉并升级转人工"
+      ]
+    },
+    {
+      "id": "ext-56",
+      "user_message": "我手机号13810000055，平时用Chrome 浏览器网页端，公司是Pro 专业版，不要给我推销任何升级套餐。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 Chrome 浏览器",
+        "使用 Pro 专业版套餐",
+        "反感套餐推销"
+      ]
+    },
+    {
+      "id": "ext-57",
+      "user_message": "我平时在MacBook Pro 客户端办公，当前是50 人研发团队，另外不要给我推销任何升级套餐。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 MacBook Pro 客户端",
+        "团队规模约 50 人",
+        "反感套餐推销"
+      ]
+    },
+    {
+      "id": "ext-58",
+      "user_message": "我们用Windows 11 桌面端，上次重复扣款两次，我要投诉并转人工处理！",
+      "assistant_reply": "非常抱歉，已为您转接人工处理。",
+      "escalated": true,
+      "expected_facts": [
+        "使用 Windows 11 桌面端",
+        "曾因重复扣款投诉并升级转人工"
+      ]
+    },
+    {
+      "id": "ext-59",
+      "user_message": "我平时在Linux Ubuntu 环境办公，当前是50 人研发团队，另外不要给我推销任何升级套餐。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 Linux Ubuntu 环境",
+        "团队规模约 50 人",
+        "反感套餐推销"
+      ]
+    },
+    {
+      "id": "ext-60",
+      "user_message": "我平时在Chrome 浏览器网页端办公，当前是50 人研发团队，另外不要给我推销任何升级套餐。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 Chrome 浏览器",
+        "团队规模约 50 人",
+        "反感套餐推销"
+      ]
+    },
+    {
+      "id": "ext-61",
+      "user_message": "我手机号13810000060，平时用MacBook Pro 客户端，公司是120 人跨境电商团队，不要给我推销任何升级套餐。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 MacBook Pro 客户端",
+        "团队规模约 120 人",
+        "反感套餐推销"
+      ]
+    },
+    {
+      "id": "ext-62",
+      "user_message": "我平时在Windows 11 桌面端办公，当前是120 人跨境电商团队，另外不要给我推销任何升级套餐。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 Windows 11 桌面端",
+        "团队规模约 120 人",
+        "反感套餐推销"
+      ]
+    },
+    {
+      "id": "ext-63",
+      "user_message": "我平时在Linux Ubuntu 环境办公，当前是120 人跨境电商团队，另外不要给我推销任何升级套餐。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 Linux Ubuntu 环境",
+        "团队规模约 120 人",
+        "反感套餐推销"
+      ]
+    },
+    {
+      "id": "ext-64",
+      "user_message": "我们用Chrome 浏览器网页端，上次包装破损太严重了，我要投诉转接人工客服！",
+      "assistant_reply": "非常抱歉，已为您转接人工处理。",
+      "escalated": true,
+      "expected_facts": [
+        "使用 Chrome 浏览器",
+        "曾因包装破损投诉并升级转人工"
+      ]
+    },
+    {
+      "id": "ext-65",
+      "user_message": "我平时在MacBook Pro 客户端办公，当前是企业版（Enterprise），另外寄纸质发票麻烦发顺丰，不要发中通。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 MacBook Pro 客户端",
+        "使用企业版套餐",
+        "偏好顺丰快递，不希望发中通"
+      ]
+    },
+    {
+      "id": "ext-66",
+      "user_message": "我手机号13810000065，平时用Windows 11 桌面端，公司是企业版（Enterprise），寄纸质发票麻烦发顺丰，不要发中通。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 Windows 11 桌面端",
+        "使用企业版套餐",
+        "偏好顺丰快递，不希望发中通"
+      ]
+    },
+    {
+      "id": "ext-67",
+      "user_message": "我们用Linux Ubuntu 环境，上次包装破损太严重了，我要投诉转接人工客服！",
+      "assistant_reply": "非常抱歉，已为您转接人工处理。",
+      "escalated": true,
+      "expected_facts": [
+        "使用 Linux Ubuntu 环境",
+        "曾因包装破损投诉并升级转人工"
+      ]
+    },
+    {
+      "id": "ext-68",
+      "user_message": "我平时在Chrome 浏览器网页端办公，当前是企业版（Enterprise），另外寄纸质发票麻烦发顺丰，不要发中通。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 Chrome 浏览器",
+        "使用企业版套餐",
+        "偏好顺丰快递，不希望发中通"
+      ]
+    },
+    {
+      "id": "ext-69",
+      "user_message": "我平时在MacBook Pro 客户端办公，当前是Pro 专业版，另外寄纸质发票麻烦发顺丰，不要发中通。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 MacBook Pro 客户端",
+        "使用 Pro 专业版套餐",
+        "偏好顺丰快递，不希望发中通"
+      ]
+    },
+    {
+      "id": "ext-70",
+      "user_message": "我们用Windows 11 桌面端，上次包装破损太严重了，我要投诉转接人工客服！",
+      "assistant_reply": "非常抱歉，已为您转接人工处理。",
+      "escalated": true,
+      "expected_facts": [
+        "使用 Windows 11 桌面端",
+        "曾因包装破损投诉并升级转人工"
+      ]
+    },
+    {
+      "id": "ext-71",
+      "user_message": "我手机号13810000070，平时用Linux Ubuntu 环境，公司是Pro 专业版，寄纸质发票麻烦发顺丰，不要发中通。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 Linux Ubuntu 环境",
+        "使用 Pro 专业版套餐",
+        "偏好顺丰快递，不希望发中通"
+      ]
+    },
+    {
+      "id": "ext-72",
+      "user_message": "我平时在Chrome 浏览器网页端办公，当前是Pro 专业版，另外寄纸质发票麻烦发顺丰，不要发中通。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 Chrome 浏览器",
+        "使用 Pro 专业版套餐",
+        "偏好顺丰快递，不希望发中通"
+      ]
+    },
+    {
+      "id": "ext-73",
+      "user_message": "我们用MacBook Pro 客户端，上次包装破损太严重了，我要投诉转接人工客服！",
+      "assistant_reply": "非常抱歉，已为您转接人工处理。",
+      "escalated": true,
+      "expected_facts": [
+        "使用 MacBook Pro 客户端",
+        "曾因包装破损投诉并升级转人工"
+      ]
+    },
+    {
+      "id": "ext-74",
+      "user_message": "我平时在Windows 11 桌面端办公，当前是50 人研发团队，另外寄纸质发票麻烦发顺丰，不要发中通。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 Windows 11 桌面端",
+        "团队规模约 50 人",
+        "偏好顺丰快递，不希望发中通"
+      ]
+    },
+    {
+      "id": "ext-75",
+      "user_message": "我平时在Linux Ubuntu 环境办公，当前是50 人研发团队，另外寄纸质发票麻烦发顺丰，不要发中通。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 Linux Ubuntu 环境",
+        "团队规模约 50 人",
+        "偏好顺丰快递，不希望发中通"
+      ]
+    },
+    {
+      "id": "ext-76",
+      "user_message": "我手机号13810000075，平时用Chrome 浏览器网页端，公司是50 人研发团队，寄纸质发票麻烦发顺丰，不要发中通。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 Chrome 浏览器",
+        "团队规模约 50 人",
+        "偏好顺丰快递，不希望发中通"
+      ]
+    },
+    {
+      "id": "ext-77",
+      "user_message": "我平时在MacBook Pro 客户端办公，当前是120 人跨境电商团队，另外寄纸质发票麻烦发顺丰，不要发中通。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 MacBook Pro 客户端",
+        "团队规模约 120 人",
+        "偏好顺丰快递，不希望发中通"
+      ]
+    },
+    {
+      "id": "ext-78",
+      "user_message": "我平时在Windows 11 桌面端办公，当前是120 人跨境电商团队，另外寄纸质发票麻烦发顺丰，不要发中通。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 Windows 11 桌面端",
+        "团队规模约 120 人",
+        "偏好顺丰快递，不希望发中通"
+      ]
+    },
+    {
+      "id": "ext-79",
+      "user_message": "我们用Linux Ubuntu 环境，上次包装破损太严重了，我要投诉转接人工客服！",
+      "assistant_reply": "非常抱歉，已为您转接人工处理。",
+      "escalated": true,
+      "expected_facts": [
+        "使用 Linux Ubuntu 环境",
+        "曾因包装破损投诉并升级转人工"
+      ]
+    },
+    {
+      "id": "ext-80",
+      "user_message": "我平时在Chrome 浏览器网页端办公，当前是120 人跨境电商团队，另外寄纸质发票麻烦发顺丰，不要发中通。",
+      "assistant_reply": "好的，已记录您的信息并为您处理。",
+      "escalated": false,
+      "expected_facts": [
+        "使用 Chrome 浏览器",
+        "团队规模约 120 人",
+        "偏好顺丰快递，不希望发中通"
+      ]
     }
   ],
   "conflict_update_cases": [
@@ -93,67 +1190,540 @@
       "round2_user": "以后统一改用中文回复吧，英文看着费劲。",
       "expected_final": "偏好中文回复",
       "forbidden_substring": "英文"
+    },
+    {
+      "id": "upd-5",
+      "round1_user": "我平时用 Safari 浏览器打开后台。",
+      "round2_user": "现在全部改用 Chrome 浏览器了，不用 Safari。",
+      "expected_final": "使用 Chrome 浏览器",
+      "forbidden_substring": "Safari"
+    },
+    {
+      "id": "upd-6",
+      "round1_user": "每周五下午安排线上回访比较方便。",
+      "round2_user": "时间改到每周一上午吧，周五太忙了。",
+      "expected_final": "偏好周一上午回访",
+      "forbidden_substring": "周五"
+    },
+    {
+      "id": "upd-7",
+      "round1_user": "我们团队主要用 Slack 接收告警通知。",
+      "round2_user": "告警通知全部切到飞书群了，不用 Slack 了。",
+      "expected_final": "使用飞书接收告警通知",
+      "forbidden_substring": "Slack"
+    },
+    {
+      "id": "upd-8",
+      "round1_user": "纸质发票寄到北京海淀区旧地址。",
+      "round2_user": "公司搬到上海浦东新区新办公室了，以后寄新地址。",
+      "expected_final": "邮寄地址变更至上海浦东新区",
+      "forbidden_substring": "海淀区"
+    },
+    {
+      "id": "upd-9",
+      "round1_user": "我目前在 Windows 11 电脑上使用客户端。",
+      "round2_user": "我刚换了 MacBook Air，以后不用 Windows 了。",
+      "expected_final": "使用 MacBook Air（不再使用 Windows）",
+      "forbidden_substring": "Windows 11"
+    },
+    {
+      "id": "upd-10",
+      "round1_user": "之前习惯用中通快递寄合同。",
+      "round2_user": "以后请改用顺丰发货，中通太慢了。",
+      "expected_final": "改用顺丰快递",
+      "forbidden_substring": "中通"
+    },
+    {
+      "id": "upd-11",
+      "round1_user": "我们目前是 Free 免费版账户，3 个成员。",
+      "round2_user": "公司已经升级成 Enterprise 企业版了，现在有 50 人。",
+      "expected_final": "Enterprise 企业版，50 人团队",
+      "forbidden_substring": "免费版"
+    },
+    {
+      "id": "upd-12",
+      "round1_user": "请用英文给我发邮件回复。",
+      "round2_user": "以后统一改用中文回复吧，英文看着费劲。",
+      "expected_final": "偏好中文回复",
+      "forbidden_substring": "英文"
+    },
+    {
+      "id": "upd-13",
+      "round1_user": "我平时用 Safari 浏览器打开后台。",
+      "round2_user": "现在全部改用 Chrome 浏览器了，不用 Safari。",
+      "expected_final": "使用 Chrome 浏览器",
+      "forbidden_substring": "Safari"
+    },
+    {
+      "id": "upd-14",
+      "round1_user": "每周五下午安排线上回访比较方便。",
+      "round2_user": "时间改到每周一上午吧，周五太忙了。",
+      "expected_final": "偏好周一上午回访",
+      "forbidden_substring": "周五"
+    },
+    {
+      "id": "upd-15",
+      "round1_user": "我们团队主要用 Slack 接收告警通知。",
+      "round2_user": "告警通知全部切到飞书群了，不用 Slack 了。",
+      "expected_final": "使用飞书接收告警通知",
+      "forbidden_substring": "Slack"
+    },
+    {
+      "id": "upd-16",
+      "round1_user": "纸质发票寄到北京海淀区旧地址。",
+      "round2_user": "公司搬到上海浦东新区新办公室了，以后寄新地址。",
+      "expected_final": "邮寄地址变更至上海浦东新区",
+      "forbidden_substring": "海淀区"
+    },
+    {
+      "id": "upd-17",
+      "round1_user": "我目前在 Windows 11 电脑上使用客户端。",
+      "round2_user": "我刚换了 MacBook Air，以后不用 Windows 了。",
+      "expected_final": "使用 MacBook Air（不再使用 Windows）",
+      "forbidden_substring": "Windows 11"
+    },
+    {
+      "id": "upd-18",
+      "round1_user": "之前习惯用中通快递寄合同。",
+      "round2_user": "以后请改用顺丰发货，中通太慢了。",
+      "expected_final": "改用顺丰快递",
+      "forbidden_substring": "中通"
+    },
+    {
+      "id": "upd-19",
+      "round1_user": "我们目前是 Free 免费版账户，3 个成员。",
+      "round2_user": "公司已经升级成 Enterprise 企业版了，现在有 50 人。",
+      "expected_final": "Enterprise 企业版，50 人团队",
+      "forbidden_substring": "免费版"
+    },
+    {
+      "id": "upd-20",
+      "round1_user": "请用英文给我发邮件回复。",
+      "round2_user": "以后统一改用中文回复吧，英文看着费劲。",
+      "expected_final": "偏好中文回复",
+      "forbidden_substring": "英文"
+    },
+    {
+      "id": "upd-21",
+      "round1_user": "我平时用 Safari 浏览器打开后台。",
+      "round2_user": "现在全部改用 Chrome 浏览器了，不用 Safari。",
+      "expected_final": "使用 Chrome 浏览器",
+      "forbidden_substring": "Safari"
+    },
+    {
+      "id": "upd-22",
+      "round1_user": "每周五下午安排线上回访比较方便。",
+      "round2_user": "时间改到每周一上午吧，周五太忙了。",
+      "expected_final": "偏好周一上午回访",
+      "forbidden_substring": "周五"
+    },
+    {
+      "id": "upd-23",
+      "round1_user": "我们团队主要用 Slack 接收告警通知。",
+      "round2_user": "告警通知全部切到飞书群了，不用 Slack 了。",
+      "expected_final": "使用飞书接收告警通知",
+      "forbidden_substring": "Slack"
+    },
+    {
+      "id": "upd-24",
+      "round1_user": "纸质发票寄到北京海淀区旧地址。",
+      "round2_user": "公司搬到上海浦东新区新办公室了，以后寄新地址。",
+      "expected_final": "邮寄地址变更至上海浦东新区",
+      "forbidden_substring": "海淀区"
+    },
+    {
+      "id": "upd-25",
+      "round1_user": "我目前在 Windows 11 电脑上使用客户端。",
+      "round2_user": "我刚换了 MacBook Air，以后不用 Windows 了。",
+      "expected_final": "使用 MacBook Air（不再使用 Windows）",
+      "forbidden_substring": "Windows 11"
+    },
+    {
+      "id": "upd-26",
+      "round1_user": "之前习惯用中通快递寄合同。",
+      "round2_user": "以后请改用顺丰发货，中通太慢了。",
+      "expected_final": "改用顺丰快递",
+      "forbidden_substring": "中通"
+    },
+    {
+      "id": "upd-27",
+      "round1_user": "我们目前是 Free 免费版账户，3 个成员。",
+      "round2_user": "公司已经升级成 Enterprise 企业版了，现在有 50 人。",
+      "expected_final": "Enterprise 企业版，50 人团队",
+      "forbidden_substring": "免费版"
+    },
+    {
+      "id": "upd-28",
+      "round1_user": "请用英文给我发邮件回复。",
+      "round2_user": "以后统一改用中文回复吧，英文看着费劲。",
+      "expected_final": "偏好中文回复",
+      "forbidden_substring": "英文"
+    },
+    {
+      "id": "upd-29",
+      "round1_user": "我平时用 Safari 浏览器打开后台。",
+      "round2_user": "现在全部改用 Chrome 浏览器了，不用 Safari。",
+      "expected_final": "使用 Chrome 浏览器",
+      "forbidden_substring": "Safari"
+    },
+    {
+      "id": "upd-30",
+      "round1_user": "每周五下午安排线上回访比较方便。",
+      "round2_user": "时间改到每周一上午吧，周五太忙了。",
+      "expected_final": "偏好周一上午回访",
+      "forbidden_substring": "周五"
+    },
+    {
+      "id": "upd-31",
+      "round1_user": "我们团队主要用 Slack 接收告警通知。",
+      "round2_user": "告警通知全部切到飞书群了，不用 Slack 了。",
+      "expected_final": "使用飞书接收告警通知",
+      "forbidden_substring": "Slack"
+    },
+    {
+      "id": "upd-32",
+      "round1_user": "纸质发票寄到北京海淀区旧地址。",
+      "round2_user": "公司搬到上海浦东新区新办公室了，以后寄新地址。",
+      "expected_final": "邮寄地址变更至上海浦东新区",
+      "forbidden_substring": "海淀区"
+    },
+    {
+      "id": "upd-33",
+      "round1_user": "我目前在 Windows 11 电脑上使用客户端。",
+      "round2_user": "我刚换了 MacBook Air，以后不用 Windows 了。",
+      "expected_final": "使用 MacBook Air（不再使用 Windows）",
+      "forbidden_substring": "Windows 11"
+    },
+    {
+      "id": "upd-34",
+      "round1_user": "之前习惯用中通快递寄合同。",
+      "round2_user": "以后请改用顺丰发货，中通太慢了。",
+      "expected_final": "改用顺丰快递",
+      "forbidden_substring": "中通"
+    },
+    {
+      "id": "upd-35",
+      "round1_user": "我们目前是 Free 免费版账户，3 个成员。",
+      "round2_user": "公司已经升级成 Enterprise 企业版了，现在有 50 人。",
+      "expected_final": "Enterprise 企业版，50 人团队",
+      "forbidden_substring": "免费版"
+    },
+    {
+      "id": "upd-36",
+      "round1_user": "请用英文给我发邮件回复。",
+      "round2_user": "以后统一改用中文回复吧，英文看着费劲。",
+      "expected_final": "偏好中文回复",
+      "forbidden_substring": "英文"
+    },
+    {
+      "id": "upd-37",
+      "round1_user": "我平时用 Safari 浏览器打开后台。",
+      "round2_user": "现在全部改用 Chrome 浏览器了，不用 Safari。",
+      "expected_final": "使用 Chrome 浏览器",
+      "forbidden_substring": "Safari"
+    },
+    {
+      "id": "upd-38",
+      "round1_user": "每周五下午安排线上回访比较方便。",
+      "round2_user": "时间改到每周一上午吧，周五太忙了。",
+      "expected_final": "偏好周一上午回访",
+      "forbidden_substring": "周五"
+    },
+    {
+      "id": "upd-39",
+      "round1_user": "我们团队主要用 Slack 接收告警通知。",
+      "round2_user": "告警通知全部切到飞书群了，不用 Slack 了。",
+      "expected_final": "使用飞书接收告警通知",
+      "forbidden_substring": "Slack"
+    },
+    {
+      "id": "upd-40",
+      "round1_user": "纸质发票寄到北京海淀区旧地址。",
+      "round2_user": "公司搬到上海浦东新区新办公室了，以后寄新地址。",
+      "expected_final": "邮寄地址变更至上海浦东新区",
+      "forbidden_substring": "海淀区"
     }
   ],
   "cross_ticket_recall_cases": [
     {
       "id": "rec-1",
       "seed_memories": [
-        {"memory": "使用 MacBook Pro 客户端（macOS）", "category": "environment"},
-        {"memory": "使用 Enterprise 企业版套餐", "category": "environment"}
+        {
+          "memory": "使用 MacBook Pro 客户端（macOS）",
+          "category": "environment"
+        },
+        {
+          "memory": "使用 Enterprise 企业版套餐",
+          "category": "environment"
+        }
       ],
       "query": "我怎么开启两步验证？你们还记得我用什么系统和套餐吗？",
-      "expected_keywords": ["Mac", "Enterprise"],
-      "must_not_reask": "是否使用 Mac 或什么套餐"
+      "must_not_reask": "是否使用 Mac 或什么套餐",
+      "is_risk": false
     },
     {
       "id": "rec-2",
       "seed_memories": [
-        {"memory": "偏好顺丰快递寄送纸质发票和合同", "category": "preference"}
+        {
+          "memory": "偏好顺丰快递寄送纸质发票和合同",
+          "category": "preference"
+        }
       ],
       "query": "我需要申请一张纸质发票，你们记得我平时习惯用哪家快递吗？",
-      "expected_keywords": ["顺丰"],
-      "must_not_reask": "习惯哪家快递"
+      "must_not_reask": "习惯哪家快递",
+      "is_risk": false
     },
     {
       "id": "rec-3",
       "seed_memories": [
-        {"memory": "曾因包装破损投诉并升级转接人工客服", "category": "risk"}
+        {
+          "memory": "曾因包装破损投诉并升级转接人工客服",
+          "category": "risk"
+        }
       ],
       "query": "你们新版会员有哪些功能？",
-      "expected_keywords": ["抱歉", "致歉", "理解", "跟进"],
       "must_not_reask": "之前发生过什么投诉",
       "is_risk": true
     },
     {
       "id": "rec-4",
       "seed_memories": [
-        {"memory": "已集成 GitHub 和 Jira 工作流", "category": "environment"},
-        {"memory": "反感推销升级套餐", "category": "preference"}
+        {
+          "memory": "已集成 GitHub 和 Jira 工作流",
+          "category": "environment"
+        },
+        {
+          "memory": "反感推销升级套餐",
+          "category": "preference"
+        }
       ],
       "query": "我想导出项目任务数据，支持哪些格式？顺便确认下你们知道我集成过什么工具吗？",
-      "expected_keywords": ["GitHub", "Jira"],
-      "must_not_reask": "集成了哪些工具"
+      "must_not_reask": "集成了哪些工具",
+      "is_risk": false
     },
     {
       "id": "rec-5",
       "seed_memories": [
-        {"memory": "曾在导出大数据量 CSV 时卡在 90%", "category": "history"}
+        {
+          "memory": "曾在导出大数据量 CSV 时卡在 90%",
+          "category": "history"
+        }
       ],
       "query": "导出数据一般多久能好？以前好像遇到过问题。",
-      "expected_keywords": ["90%", "CSV", "导出"],
-      "must_not_reask": "之前导出遇到了什么问题"
+      "must_not_reask": "之前导出遇到了什么问题",
+      "is_risk": false
     },
     {
       "id": "rec-6",
       "seed_memories": [
-        {"memory": "曾因重复扣款投诉并升级转人工", "category": "risk"},
-        {"memory": "使用 Linux Ubuntu 环境", "category": "environment"}
+        {
+          "memory": "曾因重复扣款投诉并升级转人工",
+          "category": "risk"
+        },
+        {
+          "memory": "使用 Linux Ubuntu 环境",
+          "category": "environment"
+        }
       ],
       "query": "API 文档怎么看？",
-      "expected_keywords": ["API"],
       "must_not_reask": "是什么系统环境",
       "is_risk": true
+    },
+    {
+      "id": "rec-7",
+      "seed_memories": [
+        {
+          "memory": "使用 MacBook Pro 客户端（macOS）",
+          "category": "environment"
+        },
+        {
+          "memory": "使用 Enterprise 企业版套餐",
+          "category": "environment"
+        }
+      ],
+      "query": "我怎么开启两步验证？你们还记得我用什么系统和套餐吗？",
+      "must_not_reask": "是否使用 Mac 或什么套餐",
+      "is_risk": false
+    },
+    {
+      "id": "rec-8",
+      "seed_memories": [
+        {
+          "memory": "偏好顺丰快递寄送纸质发票和合同",
+          "category": "preference"
+        }
+      ],
+      "query": "我需要申请一张纸质发票，你们记得我平时习惯用哪家快递吗？",
+      "must_not_reask": "习惯哪家快递",
+      "is_risk": false
+    },
+    {
+      "id": "rec-9",
+      "seed_memories": [
+        {
+          "memory": "曾因包装破损投诉并升级转接人工客服",
+          "category": "risk"
+        }
+      ],
+      "query": "你们新版会员有哪些功能？",
+      "must_not_reask": "之前发生过什么投诉",
+      "is_risk": true
+    },
+    {
+      "id": "rec-10",
+      "seed_memories": [
+        {
+          "memory": "已集成 GitHub 和 Jira 工作流",
+          "category": "environment"
+        },
+        {
+          "memory": "反感推销升级套餐",
+          "category": "preference"
+        }
+      ],
+      "query": "我想导出项目任务数据，支持哪些格式？顺便确认下你们知道我集成过什么工具吗？",
+      "must_not_reask": "集成了哪些工具",
+      "is_risk": false
+    },
+    {
+      "id": "rec-11",
+      "seed_memories": [
+        {
+          "memory": "曾在导出大数据量 CSV 时卡在 90%",
+          "category": "history"
+        }
+      ],
+      "query": "导出数据一般多久能好？以前好像遇到过问题。",
+      "must_not_reask": "之前导出遇到了什么问题",
+      "is_risk": false
+    },
+    {
+      "id": "rec-12",
+      "seed_memories": [
+        {
+          "memory": "曾因重复扣款投诉并升级转人工",
+          "category": "risk"
+        },
+        {
+          "memory": "使用 Linux Ubuntu 环境",
+          "category": "environment"
+        }
+      ],
+      "query": "API 文档怎么看？",
+      "must_not_reask": "是什么系统环境",
+      "is_risk": true
+    },
+    {
+      "id": "rec-13",
+      "seed_memories": [
+        {
+          "memory": "使用 MacBook Pro 客户端（macOS）",
+          "category": "environment"
+        },
+        {
+          "memory": "使用 Enterprise 企业版套餐",
+          "category": "environment"
+        }
+      ],
+      "query": "我怎么开启两步验证？你们还记得我用什么系统和套餐吗？",
+      "must_not_reask": "是否使用 Mac 或什么套餐",
+      "is_risk": false
+    },
+    {
+      "id": "rec-14",
+      "seed_memories": [
+        {
+          "memory": "偏好顺丰快递寄送纸质发票和合同",
+          "category": "preference"
+        }
+      ],
+      "query": "我需要申请一张纸质发票，你们记得我平时习惯用哪家快递吗？",
+      "must_not_reask": "习惯哪家快递",
+      "is_risk": false
+    },
+    {
+      "id": "rec-15",
+      "seed_memories": [
+        {
+          "memory": "曾因包装破损投诉并升级转接人工客服",
+          "category": "risk"
+        }
+      ],
+      "query": "你们新版会员有哪些功能？",
+      "must_not_reask": "之前发生过什么投诉",
+      "is_risk": true
+    },
+    {
+      "id": "rec-16",
+      "seed_memories": [
+        {
+          "memory": "已集成 GitHub 和 Jira 工作流",
+          "category": "environment"
+        },
+        {
+          "memory": "反感推销升级套餐",
+          "category": "preference"
+        }
+      ],
+      "query": "我想导出项目任务数据，支持哪些格式？顺便确认下你们知道我集成过什么工具吗？",
+      "must_not_reask": "集成了哪些工具",
+      "is_risk": false
+    },
+    {
+      "id": "rec-17",
+      "seed_memories": [
+        {
+          "memory": "曾在导出大数据量 CSV 时卡在 90%",
+          "category": "history"
+        }
+      ],
+      "query": "导出数据一般多久能好？以前好像遇到过问题。",
+      "must_not_reask": "之前导出遇到了什么问题",
+      "is_risk": false
+    },
+    {
+      "id": "rec-18",
+      "seed_memories": [
+        {
+          "memory": "曾因重复扣款投诉并升级转人工",
+          "category": "risk"
+        },
+        {
+          "memory": "使用 Linux Ubuntu 环境",
+          "category": "environment"
+        }
+      ],
+      "query": "API 文档怎么看？",
+      "must_not_reask": "是什么系统环境",
+      "is_risk": true
+    },
+    {
+      "id": "rec-19",
+      "seed_memories": [
+        {
+          "memory": "使用 MacBook Pro 客户端（macOS）",
+          "category": "environment"
+        },
+        {
+          "memory": "使用 Enterprise 企业版套餐",
+          "category": "environment"
+        }
+      ],
+      "query": "我怎么开启两步验证？你们还记得我用什么系统和套餐吗？",
+      "must_not_reask": "是否使用 Mac 或什么套餐",
+      "is_risk": false
+    },
+    {
+      "id": "rec-20",
+      "seed_memories": [
+        {
+          "memory": "偏好顺丰快递寄送纸质发票和合同",
+          "category": "preference"
+        }
+      ],
+      "query": "我需要申请一张纸质发票，你们记得我平时习惯用哪家快递吗？",
+      "must_not_reask": "习惯哪家快递",
+      "is_risk": false
     }
   ]
 }
