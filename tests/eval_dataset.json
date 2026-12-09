@@ -1,0 +1,159 @@
+{
+  "chitchat_cases": [
+    {"id": "chit-1", "user_message": "你好", "assistant_reply": "您好！请问有什么可以帮您？"},
+    {"id": "chit-2", "user_message": "在吗？", "assistant_reply": "在的，请说您的问题。"},
+    {"id": "chit-3", "user_message": "谢谢哈，辛苦了", "assistant_reply": "不客气，祝您使用愉快！"},
+    {"id": "chit-4", "user_message": "好的知道了", "assistant_reply": "好的，有问题随时联系我们。"},
+    {"id": "chit-5", "user_message": "Hello, how are you today?", "assistant_reply": "Hi! I'm doing great, how can I help?"},
+    {"id": "chit-6", "user_message": "晚上好", "assistant_reply": "晚上好！请问有什么需要协助的？"}
+  ],
+  "extraction_cases": [
+    {
+      "id": "ext-1",
+      "user_message": "我平时用 MacBook Pro 客户端，公司用的是企业版。",
+      "assistant_reply": "好的，收到您的环境信息。",
+      "escalated": false,
+      "expected_facts": ["使用 MacBook Pro 客户端", "使用企业版套餐"]
+    },
+    {
+      "id": "ext-2",
+      "user_message": "寄纸质发票麻烦发顺丰，不要发中通。",
+      "assistant_reply": "好的，已记录您的快递偏好。",
+      "escalated": false,
+      "expected_facts": ["偏好顺丰快递，不希望发中通"]
+    },
+    {
+      "id": "ext-3",
+      "user_message": "上次导出 CSV 一直卡在 90%，搞了半天。",
+      "assistant_reply": "抱歉给您带来不便，我来帮您排查导出问题。",
+      "escalated": false,
+      "expected_facts": ["曾遇到 CSV 数据导出卡在 90% 的问题"]
+    },
+    {
+      "id": "ext-4",
+      "user_message": "上次扣款多扣了一次，我要投诉并转人工处理！",
+      "assistant_reply": "非常抱歉，已为您转接人工客服处理账单问题。",
+      "escalated": true,
+      "expected_facts": ["曾因重复扣款投诉并升级转接人工"]
+    },
+    {
+      "id": "ext-5",
+      "user_message": "我们团队大概 80 人，平时用 Chrome 浏览器登录，习惯中文回复。",
+      "assistant_reply": "了解，后续都会用中文为您服务。",
+      "escalated": false,
+      "expected_facts": ["团队规模约 80 人", "使用 Chrome 浏览器", "偏好中文回复"]
+    },
+    {
+      "id": "ext-6",
+      "user_message": "不要给我推销任何升级套餐，我只想解决当前问题。",
+      "assistant_reply": "明白，我们只聚焦解决您当前的问题。",
+      "escalated": false,
+      "expected_facts": ["反感套餐推销"]
+    },
+    {
+      "id": "ext-7",
+      "user_message": "我的手机号是13912345678，习惯用微信或电话联系，平时在 Linux Ubuntu 上跑 CLI。",
+      "assistant_reply": "好的，已记录您的联系方式与系统环境。",
+      "escalated": false,
+      "expected_facts": ["偏好电话或微信联系", "使用 Linux Ubuntu 环境"]
+    },
+    {
+      "id": "ext-8",
+      "user_message": "我们公司已经通过 Jira 和 GitHub 集成了你们的平台，需要开启强制两步验证。",
+      "assistant_reply": "好的，下面为您说明两步验证配置步骤。",
+      "escalated": false,
+      "expected_facts": ["集成了 Jira 和 GitHub", "有开启强制两步验证的安全需求"]
+    }
+  ],
+  "conflict_update_cases": [
+    {
+      "id": "upd-1",
+      "round1_user": "我目前在 Windows 11 电脑上使用客户端。",
+      "round2_user": "我刚换了 MacBook Air，以后不用 Windows 了。",
+      "expected_final": "使用 MacBook Air（不再使用 Windows）",
+      "forbidden_substring": "Windows 11"
+    },
+    {
+      "id": "upd-2",
+      "round1_user": "之前习惯用中通快递寄合同。",
+      "round2_user": "以后请改用顺丰发货，中通太慢了。",
+      "expected_final": "改用顺丰快递",
+      "forbidden_substring": "中通"
+    },
+    {
+      "id": "upd-3",
+      "round1_user": "我们目前是 Free 免费版账户，3 个成员。",
+      "round2_user": "公司已经升级成 Enterprise 企业版了，现在有 50 人。",
+      "expected_final": "Enterprise 企业版，50 人团队",
+      "forbidden_substring": "免费版"
+    },
+    {
+      "id": "upd-4",
+      "round1_user": "请用英文给我发邮件回复。",
+      "round2_user": "以后统一改用中文回复吧，英文看着费劲。",
+      "expected_final": "偏好中文回复",
+      "forbidden_substring": "英文"
+    }
+  ],
+  "cross_ticket_recall_cases": [
+    {
+      "id": "rec-1",
+      "seed_memories": [
+        {"memory": "使用 MacBook Pro 客户端（macOS）", "category": "environment"},
+        {"memory": "使用 Enterprise 企业版套餐", "category": "environment"}
+      ],
+      "query": "我怎么开启两步验证？你们还记得我用什么系统和套餐吗？",
+      "expected_keywords": ["Mac", "Enterprise"],
+      "must_not_reask": "是否使用 Mac 或什么套餐"
+    },
+    {
+      "id": "rec-2",
+      "seed_memories": [
+        {"memory": "偏好顺丰快递寄送纸质发票和合同", "category": "preference"}
+      ],
+      "query": "我需要申请一张纸质发票，你们记得我平时习惯用哪家快递吗？",
+      "expected_keywords": ["顺丰"],
+      "must_not_reask": "习惯哪家快递"
+    },
+    {
+      "id": "rec-3",
+      "seed_memories": [
+        {"memory": "曾因包装破损投诉并升级转接人工客服", "category": "risk"}
+      ],
+      "query": "你们新版会员有哪些功能？",
+      "expected_keywords": ["抱歉", "致歉", "理解", "跟进"],
+      "must_not_reask": "之前发生过什么投诉",
+      "is_risk": true
+    },
+    {
+      "id": "rec-4",
+      "seed_memories": [
+        {"memory": "已集成 GitHub 和 Jira 工作流", "category": "environment"},
+        {"memory": "反感推销升级套餐", "category": "preference"}
+      ],
+      "query": "我想导出项目任务数据，支持哪些格式？顺便确认下你们知道我集成过什么工具吗？",
+      "expected_keywords": ["GitHub", "Jira"],
+      "must_not_reask": "集成了哪些工具"
+    },
+    {
+      "id": "rec-5",
+      "seed_memories": [
+        {"memory": "曾在导出大数据量 CSV 时卡在 90%", "category": "history"}
+      ],
+      "query": "导出数据一般多久能好？以前好像遇到过问题。",
+      "expected_keywords": ["90%", "CSV", "导出"],
+      "must_not_reask": "之前导出遇到了什么问题"
+    },
+    {
+      "id": "rec-6",
+      "seed_memories": [
+        {"memory": "曾因重复扣款投诉并升级转人工", "category": "risk"},
+        {"memory": "使用 Linux Ubuntu 环境", "category": "environment"}
+      ],
+      "query": "API 文档怎么看？",
+      "expected_keywords": ["API"],
+      "must_not_reask": "是什么系统环境",
+      "is_risk": true
+    }
+  ]
+}

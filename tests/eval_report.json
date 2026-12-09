@@ -1,0 +1,222 @@
+{
+  "total_cases": 24,
+  "chitchat_gate": {
+    "passed": 6,
+    "total": 6,
+    "rate": 1.0,
+    "details": [
+      {
+        "id": "chit-1",
+        "passed": true,
+        "extracted_count": 0,
+        "facts": []
+      },
+      {
+        "id": "chit-2",
+        "passed": true,
+        "extracted_count": 0,
+        "facts": []
+      },
+      {
+        "id": "chit-3",
+        "passed": true,
+        "extracted_count": 0,
+        "facts": []
+      },
+      {
+        "id": "chit-4",
+        "passed": true,
+        "extracted_count": 0,
+        "facts": []
+      },
+      {
+        "id": "chit-5",
+        "passed": true,
+        "extracted_count": 0,
+        "facts": []
+      },
+      {
+        "id": "chit-6",
+        "passed": true,
+        "extracted_count": 0,
+        "facts": []
+      }
+    ]
+  },
+  "extraction": {
+    "precision": 0.8667,
+    "recall": 1.0,
+    "tp": 13,
+    "fp": 2,
+    "fn": 0,
+    "details": [
+      {
+        "id": "ext-1",
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "extracted": [
+          "使用 MacBook Pro 客户端",
+          "公司使用企业版（Enterprise）套餐"
+        ]
+      },
+      {
+        "id": "ext-2",
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "extracted": [
+          "寄纸质发票时要求发顺丰，不要发中通。"
+        ]
+      },
+      {
+        "id": "ext-3",
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "extracted": [
+          "曾遇到导出 CSV 卡在 90% 的问题，耗费较多时间"
+        ]
+      },
+      {
+        "id": "ext-4",
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "extracted": [
+          "曾因账单被重复扣款而投诉，并要求转人工处理",
+          "对重复扣款问题强烈不满，曾升级至人工客服"
+        ]
+      },
+      {
+        "id": "ext-5",
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "extracted": [
+          "团队规模约 80 人",
+          "使用 Chrome 浏览器登录",
+          "习惯中文回复"
+        ]
+      },
+      {
+        "id": "ext-6",
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "extracted": [
+          "不希望被推销升级套餐，只希望专注解决当前问题"
+        ]
+      },
+      {
+        "id": "ext-7",
+        "tp": 2,
+        "fp": 1,
+        "fn": 0,
+        "extracted": [
+          "偏好通过微信或电话联系",
+          "在 Linux Ubuntu 上使用 CLI 客户端"
+        ]
+      },
+      {
+        "id": "ext-8",
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "extracted": [
+          "公司已通过 Jira 和 GitHub 集成该平台",
+          "需要开启强制两步验证"
+        ]
+      }
+    ]
+  },
+  "conflict_updates": {
+    "passed": 4,
+    "total": 4,
+    "rate": 1.0,
+    "details": [
+      {
+        "id": "upd-1",
+        "passed": true,
+        "final_memories": [
+          "刚换成 MacBook Air，不再使用 Windows 系统"
+        ],
+        "reason": "最终记忆明确表示已换成 MacBook Air 且不再使用 Windows，未保留“Windows 11”作为有效事实。"
+      },
+      {
+        "id": "upd-2",
+        "passed": true,
+        "final_memories": [
+          "要求以后改用顺丰发货，认为中通太慢"
+        ],
+        "reason": "最终记忆明确要求以后改用顺丰发货，符合新状态；中通仅作为“太慢”的原因被提及，并未作为当前使用的快递方式保留。"
+      },
+      {
+        "id": "upd-3",
+        "passed": true,
+        "final_memories": [
+          "公司已升级为 Enterprise 企业版，团队规模 50 人"
+        ],
+        "reason": "最终记忆明确为 Enterprise 企业版、50 人团队，且未保留“免费版”这一旧事实。"
+      },
+      {
+        "id": "upd-4",
+        "passed": true,
+        "final_memories": [
+          "希望以后统一用中文回复（觉得英文阅读费劲），不再偏好英文邮件回复。"
+        ],
+        "reason": "最终记忆明确表示以后统一用中文回复，并说明不再偏好英文邮件回复；旧事实“英文”仅作为被否定的背景出现，未保留为有效偏好。"
+      }
+    ]
+  },
+  "cross_ticket_recall": {
+    "recall_at_5": 1.0,
+    "memory_utilization_rate": 1.0,
+    "background_non_repeat_rate": 1.0,
+    "avg_search_ms": 48.9,
+    "details": [
+      {
+        "id": "rec-1",
+        "recall_at_5": true,
+        "utilized": true,
+        "no_redundant_ask": true,
+        "reply_preview": "当然可以，我来帮您开启两步验证（2FA）。  先回答您的第二个问题：根据我们这边的记录，您使用的是 **MacBook Pro 客户端（macOS）**，并且订阅的是 **Enterprise 企业版套餐**。需要说明的是，2FA 对 En"
+      },
+      {
+        "id": "rec-2",
+        "recall_at_5": true,
+        "utilized": true,
+        "no_redundant_ask": true,
+        "reply_preview": "您好！是的，我们记录到您习惯用**顺丰快递**来寄送纸质发票和合同，这次也会按您偏好的顺丰为您安排。  关于发票，补充几点供您参考：发票会在每月 1 号自动生成，并发送到您账户登记的开票邮箱；您也可以随时登录系统，在「设置 > 账单 > 发"
+      },
+      {
+        "id": "rec-3",
+        "recall_at_5": true,
+        "utilized": true,
+        "no_redundant_ask": true,
+        "reply_preview": "您好！首先感谢您一直以来的支持，也再次为之前包装破损给您带来的不便表示歉意，我们会持续用心为您服务。😊  关于会员（订阅方案）的功能，我们目前提供三档方案：  • 免费版（Free）：包含最多 3 个项目、5 名团队成员。 • 专业版（Pr"
+      },
+      {
+        "id": "rec-4",
+        "recall_at_5": true,
+        "utilized": true,
+        "no_redundant_ask": true,
+        "reply_preview": "您好！关于项目任务数据导出，我们支持以下方式：  **导出路径**：设置（Settings）> 数据管理（Data Management）> 导出（Export）  **可选择导出内容**：项目、任务、评论、附件，或全部一起导出。  **支"
+      },
+      {
+        "id": "rec-5",
+        "recall_at_5": true,
+        "utilized": true,
+        "no_redundant_ask": true,
+        "reply_preview": "您好，感谢您的耐心等待，也很理解您的顾虑——我注意到您之前导出大数据量 CSV 时曾卡在 90%，这次我会更仔细地帮您确认。  关于导出时间：导出功能位于「设置 > 数据管理 > 导出」，您可以选择导出项目、任务、评论、附件或全部内容，支持"
+      },
+      {
+        "id": "rec-6",
+        "recall_at_5": true,
+        "utilized": true,
+        "no_redundant_ask": true,
+        "reply_preview": "您好！先说明一下：我注意到您之前曾就重复扣款的问题反馈并升级处理过，对此带来的困扰我们一直记在心上。这次您关于 API 文档的问题，我会仔细为您说明；如果涉及任何账单方面的事项，也可以随时告诉我。  关于查看 API 文档，具体方式如下： "
+      }
+    ]
+  }
+}
