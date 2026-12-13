@@ -1,6 +1,8 @@
 # AI 客服智能体 —— 支持双层记忆与语义检索的智能客服系统
 
 > English version: [README.en.md](README.en.md) · 本地启停说明见 [RUNNING.md](RUNNING.md)
+>
+> **项目说明**：基于开源客服脚手架（FastAPI + PostgreSQL + Redis + Next.js + OpenAI Agents SDK）深度二次开发，核心新增并自研了 **Mem0 双层记忆引擎（RRF 混合检索 + 指数时间衰减）**、**Multi-Agent Handoff 路由与 SSE 流式交互**、**双重 PII 脱敏与 Langfuse v5 可观测性**、**`/admin` 人工纠偏工作台** 及 **200 用例 LLM-as-a-Judge 自动化评测体系**。
 
 基于 **FastAPI**、**OpenAI Agents SDK**、**PostgreSQL + pgvector**、**Redis** 和 **Next.js** 构建的智能客服系统。除了基于企业知识库的语义检索问答、工单流转与自动转人工外，还自研了**短期原文 + 长期 Mem0 向量画像**双层记忆引擎，并配备独立的内部客服工作台（`/admin`）支持客户画像查看与人工纠偏。
 
@@ -18,11 +20,12 @@
 
 ## ✨ 核心特性与架构升级
 
-- **双层跨会话记忆系统**：**短期原文上下文**（自动带入最近 6 条历史对话，刷新重连不断片）+ **自研轻量 Mem0 长期画像**（基于 `AsyncOpenAI + pgvector` 实现寒暄过滤、冲突去重 `ADD/UPDATE/DELETE` 写入）。
-- **风险记忆置顶召回**：新增第 12 个工具 `search_customer_memory`，在语义检索基础上强制置顶历史 `risk`（投诉/转人工）记忆，自动触发安抚话术。
-- **零延迟后台异步提取**：记忆提取在响应返回之后由 FastAPI `BackgroundTasks` 静默执行，不增加用户等待耗时。
-- **Human-in-the-Loop 内部工作台**：客户对话端（`/`）与内部管理台（`/admin`）分离，人工客服可查看客户长期画像、工单与对话记录并一键删除纠偏。
-- **多模型与向量维度解耦**：通过 `OPENAI_BASE_URL`、`EMBEDDING_MODEL`、`EMBEDDING_DIMENSIONS` 灵活适配 `DeepSeek-V4.1-Flash`、`Qwen3-Embedding` 等 OpenAI 兼容接口。
+- **双层跨会话记忆引擎（Mem0）**：**短期原文上下文**（自动带入最近 6 条历史对话，刷新重连不断片）+ **长期结构化画像**（`preference / environment / history / risk / general` 五类，寒暄门控过滤 + LLM 冲突消解 `ADD/UPDATE/DELETE` + FastAPI `BackgroundTasks` 后台异步写入，主链路零额外等待）。
+- **RRF 混合检索 + 分类型指数时间衰减**：结合 `pgvector` 语义检索与 `tsvector`/`pg_trgm` 词法检索做 RRF（`k=60`）融合，按类别设置差异化半衰期（`environment/preference` 90 天、`risk` 60 天、`history/general` 30 天），并强制置顶最近 `risk` 风险记忆。
+- **Multi-Agent Handoff 路由 + SSE 流式交互**：将单 Agent 拆分为 `Triage Agent` → `Tech Support Agent` / `Billing & Escalation Agent` 多智能体协作路由（适配 `strict_json_schema=False` 兼容 DeepSeek V4.1），配合前端 SSE 逐 token 流式渲染与老客户识别问候。
+- **生产级安全治理与可观测性**：写入前 + 抽取后**双重 PII 脱敏**（手机号/身份证/银行卡/邮箱）、`/admin` 管理端 Bearer Token 鉴权、以及 **Langfuse v5** 全链路 Tracing。
+- **Human-in-the-Loop 内部工作台**：客户对话端（`/`）与内部管理台（`/admin`）分离，人工客服可查看客户动态画像、工单与对话记录并一键删除 AI 误判记忆。
+- **200 用例 LLM-as-a-Judge 评测体系**（[tests/eval_report.json](tests/eval_report.json)）：寒暄门控 `60/60 (100%)`、抽取 `Precision 96.9% / Recall 100%`（**PII 泄露 0 次**）、冲突更新 `40/40 (100%)`、跨工单 `Recall@5 100%`、混合检索延迟 **`Avg 63.9ms / P50 48.8ms / P95 121.0ms`**。
 
 ### 界面预览
 
